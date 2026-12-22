@@ -1,6 +1,6 @@
 {
   "name": "암웨이 센트럴팀 공지 허브",
-  "short_name": "센트럴팀",
+  "short_name": "센트럴팀 공지",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
