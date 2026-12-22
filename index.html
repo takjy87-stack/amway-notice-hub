@@ -1,0 +1,2500 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>암웨이 공지 허브</title>
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F1F3F5;
+  --text:#111214;
+  --quiet:#5B616B;
+  --faint:#8A9099;
+  --key:#111214;
+  --on-key:#FFFFFF;
+  --line:#E3E6EA;
+  --red:#BD3229;
+  --red-bg:#FBEAE8;
+  --amber:#8F5600;
+  --amber-bg:#FBF0DA;
+  --green:#17643F;
+  --green-bg:#E4F2E9;
+  --blue:#1D5BBF;
+  --blue-bg:#E6EFFC;
+  --violet:#5B3FA6;
+  --violet-bg:#EFEAFB;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7;
+    --quiet:#B6BAC4;
+    --faint:#8E94A0;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --line:rgb(255 255 255 / .12);
+    --red:#FF9A90;
+    --red-bg:rgb(255 154 144 / .14);
+    --amber:#FFC46B;
+    --amber-bg:rgb(255 196 107 / .14);
+    --green:#7AD8A8;
+    --green-bg:rgb(122 216 168 / .14);
+    --blue:#8AB6FF;
+    --blue-bg:rgb(138 182 255 / .15);
+    --violet:#C0ACFF;
+    --violet-bg:rgb(192 172 255 / .15);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--text);font-family:Pretendard,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:22px 16px calc(44px + env(safe-area-inset-bottom))}
+
+/* header */
+.top h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--quiet);font-size:13px}
+.sub.lastcheck{margin-top:8px;color:var(--text);font-size:13.5px;font-weight:700}
+
+/* today top 5 */
+.rec{margin-top:14px;background:var(--card);border-radius:20px;padding:14px 14px 6px}
+.rec-head{padding:0 2px}
+.rec-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.rec-sub{margin:4px 0 0;font-size:12.5px;color:var(--quiet);font-weight:500}
+.rec-list{list-style:none;margin:6px 0 0;padding:0}
+.rec-item{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:2px 0}
+.rec-item:first-child{border-top:0}
+.rec-go{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 2px;border:0;background:transparent;text-align:left;cursor:pointer;transition:transform .12s ease-out}
+.rec-go:active{transform:scale(.99)}
+.rec-num{flex:none;width:26px;height:26px;border-radius:999px;background:var(--key);color:var(--on-key);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;line-height:1}
+.rec-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rec-title{font-size:15px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec-tag{font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.35}
+.rec-share{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--text);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .12s ease-out}
+.rec-share:active{transform:scale(.97)}
+.rec-item.is-done .rec-title{color:var(--quiet)}
+.rec-item.is-done .rec-num{background:var(--fill);color:var(--quiet)}
+
+/* v1.9 web version link (mini-app) */
+.sub a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.webtip{margin-top:8px;font-size:13px;line-height:1.55;color:var(--text);font-weight:600}
+.share-hint a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.share-web{margin-top:12px;padding:12px;border-radius:18px;background:var(--card);font-size:13px;line-height:1.55;color:var(--text);font-weight:600;text-align:center}
+.share-web-text{margin:0}
+.share-web-text a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.share-web .btn{width:100%;margin-top:10px;min-height:48px;border:1px solid var(--line)}
+
+/* summary chips */
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.qchip{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:66px;padding:11px 13px;border:0;border-radius:16px;background:var(--card);color:var(--text);text-align:left;cursor:pointer;transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out}
+.qchip:nth-child(4),.qchip:nth-child(5){grid-column:span 3}
+.qchip:active{transform:scale(.97)}
+.qnum{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.qtext{font-size:13px;font-weight:600;color:var(--quiet);line-height:1.2}
+.qchip.is-on{background:var(--key);color:var(--on-key)}
+.qchip.is-on .qtext{color:var(--on-key);opacity:.82}
+
+/* filters */
+.filters{margin-top:10px;background:var(--card);border-radius:20px;padding:6px 14px}
+.frow{display:flex;align-items:flex-start;gap:10px;min-height:0}
+.flabel{flex:none;width:30px;font-size:12px;font-weight:600;color:var(--quiet);padding-top:14px;line-height:1.2}
+.chips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.chip{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--text);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out}
+.chip:active{transform:scale(.97)}
+.chip.is-on{background:var(--key);color:var(--on-key)}
+
+/* result bar */
+.resultbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 8px;min-height:44px}
+.resultbar p{margin:0;font-size:13px;font-weight:600;color:var(--quiet)}
+.reset{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--fill);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s ease-out}
+.reset:active{transform:scale(.97)}
+.reset[hidden]{display:none}
+
+/* cards */
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:20px;padding:16px 16px 14px;min-width:0}
+.card[hidden]{display:none}
+.card.flash{outline:3px solid var(--key);outline-offset:2px}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.state{display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px;letter-spacing:.01em}
+.state-red{background:var(--red-bg);color:var(--red)}
+.state-amber{background:var(--amber-bg);color:var(--amber)}
+.state-green{background:var(--green-bg);color:var(--green)}
+.state-blue{background:var(--blue-bg);color:var(--blue)}
+.state-gray{background:var(--fill);color:var(--quiet)}
+.state-violet{background:var(--violet-bg);color:var(--violet)}
+.src{font-size:14px;font-weight:600;color:var(--quiet)}
+.title{margin:10px 0 0;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.scope{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.4;color:var(--quiet)}
+.facts{margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.facts > div{display:flex;gap:10px;align-items:baseline}
+.facts dt{flex:none;width:62px;font-size:13px;font-weight:600;color:var(--quiet);white-space:nowrap}
+.facts dd{margin:0;flex:1;min-width:0;font-size:14.5px;line-height:1.48;font-weight:500}
+.facts dd.strong{font-weight:800}
+.models{margin-top:12px;background:var(--fill);border-radius:12px;padding:4px 12px}
+.model{padding:10px 0}
+.model-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.m-name{font-size:14.5px;font-weight:700}
+.m-price{font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.m-sub{margin-top:2px;font-size:12.5px;color:var(--quiet);line-height:1.45}
+
+/* poster preview */
+.poster{position:relative;display:block;width:100%;margin-top:12px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--fill);cursor:zoom-in;transition:transform .12s ease-out}
+.poster:active{transform:scale(.985)}
+.poster img{display:block;width:100%;height:auto;max-height:280px;object-fit:cover;object-position:top center}
+.hint{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:600;line-height:1;padding:6px 9px;border-radius:999px;background:rgb(17 18 20 / .74);color:#fff}
+@media (min-width:640px){
+  .poster img{max-height:400px}
+}
+
+/* actions */
+.btn-main{display:flex;width:100%;min-height:54px;margin-top:12px;font-size:16px;font-weight:800;border-radius:14px}
+.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.actions-row.single{grid-template-columns:1fr}
+.btn{min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:0;border-radius:12px;font-size:15px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s ease-out,opacity .12s ease-out}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--key);color:var(--on-key)}
+.btn-ghost{background:var(--fill);color:var(--text)}
+.actions-row .btn{font-size:14.5px}
+.foot{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--quiet)}
+
+/* empty */
+.empty{background:var(--card);border-radius:20px;padding:28px 16px;text-align:center;color:var(--quiet);font-size:14px}
+.empty strong{display:block;margin-bottom:4px;font-size:15px;color:var(--text)}
+.empty[hidden]{display:none}
+
+/* collection status */
+.status{margin-top:16px;background:var(--card);border-radius:20px;padding:0 16px}
+.status summary{display:list-item;padding:16px 0;min-height:52px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4}
+.st-brief{margin-left:8px;font-size:13px;font-weight:500;color:var(--quiet)}
+.st-body{padding:0 0 16px}
+.st-block + .st-block{margin-top:16px}
+.st-block h3{margin:0 0 6px;font-size:14px;font-weight:700}
+.st-q{margin-left:6px;font-size:12.5px;font-weight:500;color:var(--quiet)}
+.st-block h3 .st-q{margin-left:4px}
+.bar{height:6px;border-radius:999px;background:var(--fill);overflow:hidden;margin:6px 0 10px}
+.bar > span{display:block;width:28.6%;height:100%;border-radius:999px;background:var(--key)}
+.st-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.st-list li{font-size:14px;line-height:1.45}
+.st-list a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+.st-grid{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.st-grid li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
+.st-grid .st-q{margin-left:4px;font-weight:500;text-align:right}
+.st-note{margin:0;font-size:14px;font-weight:500}
+.st-note a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+.st-foot{margin:16px 0 0;font-size:12px;color:var(--quiet)}
+.st-foot + .st-block{margin-top:16px}
+.legend-list{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--quiet)}
+.legend-list b{color:var(--text);font-weight:700;margin-right:6px}
+
+/* main tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px;padding:4px;border-radius:16px;background:var(--card)}
+.tab{min-height:48px;padding:0 4px;border:0;border-radius:12px;background:transparent;color:var(--quiet);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+.panel[hidden]{display:none}
+
+/* instagram tab */
+.ig-head{margin:14px 2px 0;font-size:13.5px;line-height:1.55;color:var(--quiet)}
+.ig-head b{color:var(--text);font-weight:700}
+.ig-list{margin-top:12px}
+.ig-card .ig-poster{margin-top:0;cursor:zoom-in;background:var(--fill)}
+.ig-card .ig-poster img{max-height:none;width:100%;height:auto;object-fit:contain}
+.ig-meta{margin-top:12px}
+.ig-date{font-size:13px;font-weight:600;color:var(--quiet);font-variant-numeric:tabular-nums}
+.ig-sum{margin:6px 0 0;font-size:14.5px;line-height:1.5;font-weight:500}
+.kind-reel{background:var(--red-bg);color:var(--red)}
+.kind-slide{background:var(--amber-bg);color:var(--amber)}
+.kind-photo{background:var(--green-bg);color:var(--green)}
+.state-pin{background:var(--fill);color:var(--text)}
+.state-past{background:var(--fill);color:var(--quiet)}
+
+/* internal reference box (screen only, never in copy text) */
+.intel{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--fill);border:1px dashed var(--line)}
+.intel-cap{margin:0 0 6px;font-size:11.5px;font-weight:700;color:var(--quiet)}
+.intel-rows{margin:0;display:flex;flex-direction:column;gap:5px}
+.intel-rows > div{display:flex;gap:8px;align-items:baseline}
+.intel-rows dt{flex:none;width:56px;font-size:12px;font-weight:700;color:var(--quiet);white-space:nowrap}
+.intel-rows dd{margin:0;flex:1;min-width:0;font-size:13.5px;line-height:1.45;font-weight:500}
+
+/* status subheads */
+.st-sub{margin:12px 0 4px;font-size:12.5px;font-weight:700;color:var(--quiet)}
+.st-block > .st-sub:first-of-type{margin-top:6px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out;z-index:1400}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* share modal (공유 준비 · 2단 미리보기) */
+.share-wrap{position:fixed;inset:0;z-index:1250;display:flex;flex-direction:column;background:var(--ground)}
+.share-wrap[hidden]{display:none}
+.share-bar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--card);box-shadow:0 1px 0 var(--line)}
+.share-bar-title{flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share-orig{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--fill);color:var(--text);font-size:13.5px;font-weight:700;text-decoration:none}
+.share-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:640px;margin:0 auto;padding:14px 12px calc(28px + env(safe-area-inset-bottom))}
+.share-part{background:var(--card);border-radius:18px;padding:12px}
+.share-part + .share-part{margin-top:12px}
+.share-step{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.share-step small{font-size:12px;font-weight:600;color:var(--quiet);white-space:nowrap}
+.share-img{display:block;width:100%;height:auto;border-radius:12px;background:var(--fill)}
+.share-hint{margin:8px 0 0;font-size:12.5px;color:var(--quiet);text-align:center}
+.tone-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:var(--fill);margin-bottom:10px}
+.tone-btn{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--quiet);font-size:14px;font-weight:800;cursor:pointer}
+.tone-btn.is-on{background:var(--key);color:var(--on-key)}
+.share-msg{white-space:pre-wrap;font-size:15px;line-height:1.6;font-weight:500;padding:12px;border-radius:12px;background:var(--fill);-webkit-user-select:text;user-select:text}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.share-actions .btn{min-height:52px;font-size:15.5px;font-weight:800}
+.share-note{margin:10px 4px 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+
+/* image modal (poster zoom) */
+.modal{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;background:var(--ground)}
+.modal[hidden]{display:none}
+.modal-bar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--card);box-shadow:0 1px 0 var(--line)}
+.modal-close{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--fill);color:var(--text);font-size:14px;font-weight:700;cursor:pointer}
+.modal-title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save-btn{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--key);color:var(--on-key);font-size:14.5px;font-weight:800;cursor:pointer;transition:transform .12s ease-out,opacity .12s ease-out}
+.save-btn:active{transform:scale(.97)}
+.modal-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 12px calc(28px + env(safe-area-inset-bottom))}
+.modal-img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:16px;background:var(--card)}
+.modal-hint{max-width:640px;margin:12px auto 0;font-size:13px;line-height:1.6;color:var(--quiet);text-align:center}
+.modal-hint b{color:var(--text);font-weight:700}
+.modal-hint a{display:inline-block;padding:8px 4px;color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>암웨이 공지 허브</h1>
+    <p class="sub lastcheck" id="lastCheck">마지막 확인: 2026-12-22 15:05 KST</p>
+    <p class="sub">공지 <span id="subActive">43</span>건 + 지난 공지 <span id="subPast">0</span>건 + 인스타 12편 (v1.9 · 교육·세미나 11건 · 카드 3건 · 이미지 저장·공유(공유 시트+다운로드) · 오늘의 추천 5건 · 공유 준비 2단 미리보기 · 상태 6단계 · 복사 문자 2톤)</p>
+
+    <p class="sub">본사 29 · 강서ABC 4 · 건대 A STATION 4 · 부산ABC 1 · 대구ABC 4 · 대전ABC 1</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="화면 전환">
+    <button type="button" class="tab is-on" role="tab" id="tabHub" data-tab="hub" aria-selected="true" aria-controls="panelHub">공지 허브 (43)</button>
+    <button type="button" class="tab" role="tab" id="tabPast" data-tab="past" aria-selected="false" aria-controls="panelPast">지난 공지 (0)</button>
+    <button type="button" class="tab" role="tab" id="tabInsta" data-tab="insta" aria-selected="false" aria-controls="panelInsta" aria-label="인스타 @amwaykorea">인스타 (12)</button>
+  </div>
+
+  <section id="panelHub" class="panel" role="tabpanel" aria-labelledby="tabHub">
+
+  <section class="rec" aria-labelledby="recTitle">
+    <div class="rec-head">
+      <h2 id="recTitle">오늘의 추천 5건</h2>
+      <p class="rec-sub">오늘 고객에게 먼저 보낼 핵심 5건 · 2026-12-22 15:05 기준</p>
+    </div>
+    <ol class="rec-list">
+      <li class="rec-item" data-rec="derma">
+        <button type="button" class="rec-go" data-rec="derma" aria-label="더마 아키텍트 데이 카드로 이동">
+          <span class="rec-num">1</span>
+          <span class="rec-body">
+            <span class="rec-title">더마 아키텍트 데이</span>
+            <span class="rec-tag">마감 임박 · 오늘 16:00 종료 · 스타시티 한정</span>
+          </span>
+        </button>
+        <button type="button" class="rec-share" data-share="derma">공유 준비</button>
+      </li>
+      <li class="rec-item" data-rec="daejeonDay">
+        <button type="button" class="rec-go" data-rec="daejeonDay" aria-label="대전ABC 오픈 소비자데이 카드로 이동">
+          <span class="rec-num">2</span>
+          <span class="rec-body">
+            <span class="rec-title">대전ABC 오픈 소비자데이</span>
+            <span class="rec-tag">마감 임박 · 오늘 16:00 종료 · 대전ABC 한정</span>
+          </span>
+        </button>
+        <button type="button" class="rec-share" data-share="daejeonDay">공유 준비</button>
+      </li>
+      <li class="rec-item" data-rec="terrarium">
+        <button type="button" class="rec-go" data-rec="terrarium" aria-label="건강체험강의 나만의 정원 테라리움 (접수일 변경) 카드로 이동">
+          <span class="rec-num">3</span>
+          <span class="rec-body">
+            <span class="rec-title">건강체험강의 나만의 정원 테라리움 (접수일 변경)</span>
+            <span class="rec-tag">정정 · 접수 12/23(수) 10:00로 변경 · 부산ABC 한정</span>
+          </span>
+        </button>
+        <button type="button" class="rec-share" data-share="terrarium">공유 준비</button>
+      </li>
+      <li class="rec-item" data-rec="microbiome">
+        <button type="button" class="rec-go" data-rec="microbiome" aria-label="마이크로바이옴 3&amp;4번 ABC ONLY 프로모션 카드로 이동">
+          <span class="rec-num">4</span>
+          <span class="rec-body">
+            <span class="rec-title">마이크로바이옴 3&amp;4번 ABC ONLY 프로모션</span>
+            <span class="rec-tag">신규 · 12/24(목) 10:00 · 2+1 · ABC ONLY · 현장 구매</span>
+          </span>
+        </button>
+        <button type="button" class="rec-share" data-share="microbiome">공유 준비</button>
+      </li>
+      <li class="rec-item" data-rec="gangseoDay">
+        <button type="button" class="rec-go" data-rec="gangseoDay" aria-label="크리스마스 오픈 소비자데이 카드로 이동">
+          <span class="rec-num">5</span>
+          <span class="rec-body">
+            <span class="rec-title">크리스마스 오픈 소비자데이</span>
+            <span class="rec-tag">예정 · 12/24(목) 10:30~14:00 · 강서ABC 한정</span>
+          </span>
+        </button>
+        <button type="button" class="rec-share" data-share="gangseoDay">공유 준비</button>
+      </li>
+    </ol>
+  </section>
+
+  <section class="quick" aria-label="요약 필터">
+    <button type="button" class="qchip" data-quick="urgent" aria-pressed="false" aria-label="오늘 행사·접수, 이번 주 일정, 12/31 이내 마감 공지 보기">
+      <span class="qnum">29</span>
+      <span class="qtext">오늘/임박</span>
+    </button>
+    <button type="button" class="qchip" data-quick="corrected" aria-pressed="false" aria-label="변경·정정 공지 보기">
+      <span class="qnum">4</span>
+      <span class="qtext">변경·정정</span>
+    </button>
+    <button type="button" class="qchip" data-quick="newproduct" aria-pressed="false" aria-label="신제품 출시 공지 보기">
+      <span class="qnum">2</span>
+      <span class="qtext">신제품/출시</span>
+    </button>
+    <button type="button" class="qchip" data-quick="stock" aria-pressed="false" aria-label="품절·단종 공지 보기">
+      <span class="qnum">3</span>
+      <span class="qtext">품절/단종</span>
+    </button>
+    <button type="button" class="qchip" data-quick="all" aria-pressed="true" aria-label="전체 공지 보기">
+      <span class="qnum">43</span>
+      <span class="qtext">전체</span>
+    </button>
+  </section>
+
+  <section class="filters" aria-label="필터">
+    <div class="frow">
+      <span class="flabel" id="lbBranch">출처</span>
+      <div class="chips" role="group" aria-labelledby="lbBranch">
+        <button type="button" class="chip is-on" data-branch="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-branch="본사" aria-pressed="false">본사</button>
+        <button type="button" class="chip" data-branch="강서" aria-pressed="false">강서ABC</button>
+        <button type="button" class="chip" data-branch="건대" aria-pressed="false">건대 A STATION</button>
+        <button type="button" class="chip" data-branch="부산" aria-pressed="false">부산ABC</button>
+        <button type="button" class="chip" data-branch="대구" aria-pressed="false">대구ABC</button>
+        <button type="button" class="chip" data-branch="대전" aria-pressed="false">대전ABC</button>
+      </div>
+    </div>
+    <div class="frow">
+      <span class="flabel" id="lbType">유형</span>
+      <div class="chips" role="group" aria-labelledby="lbType">
+        <button type="button" class="chip is-on" data-type="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-type="프로모션" aria-pressed="false">프로모션</button>
+        <button type="button" class="chip" data-type="신제품" aria-pressed="false">신제품</button>
+        <button type="button" class="chip" data-type="행사·초대" aria-pressed="false">행사·초대</button>
+        <button type="button" class="chip" data-type="교육·세미나" aria-pressed="false">교육·세미나</button>
+        <button type="button" class="chip" data-type="카드" aria-pressed="false">카드</button>
+        <button type="button" class="chip" data-type="주차" aria-pressed="false">주차</button>
+        <button type="button" class="chip" data-type="품절·단종" aria-pressed="false">품절·단종</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="resultbar">
+    <p id="resultCount" role="status" aria-live="polite">전체 43건</p>
+    <button type="button" id="resetBtn" class="reset" hidden>필터 초기화</button>
+  </div>
+
+  <div id="list" class="list">
+
+    <article class="card" data-id="derma" data-branch="건대" data-type="행사·초대" data-quick="urgent" data-start="2026-12-22T12:00:00+09:00" data-end="2026-12-22T16:00:00+09:00">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">건대 A STATION 스타시티</span>
+      </div>
+      <h2 class="title">더마 아키텍트 데이</h2>
+      <p class="scope">스타시티 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd>12/22(화) 12:00~16:00</dd></div>
+        <div><dt>내용</dt><dd>소비자 대상 제품 체험과 선물 안내</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="더마 아키텍트 데이 크게 보기">
+        <img src="img/kondae-derma.jpg" alt="건대 A STATION 스타시티 더마 아키텍트 데이 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="derma">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_YxdxlUG/115553241" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115553241 · 확인 12-22 09:58</p>
+    </article>
+
+    <article class="card" data-id="terrarium" data-branch="부산" data-type="정정" data-quick="corrected urgent" data-start="" data-end="2027-01-05" data-fix="1">
+      <div class="meta">
+        <span class="state state-amber">정정</span>
+        <span class="src">부산ABC</span>
+      </div>
+      <h2 class="title">건강체험강의 나만의 정원 테라리움 (접수일 변경)</h2>
+      <p class="scope">부산ABC 한정</p>
+      <dl class="facts">
+        <div><dt>접수</dt><dd class="strong">12/23(수) 10:00~ 현장·전화 접수 (선착순) — 12/22 ABN 전산 장애로 변경</dd></div>
+        <div><dt>행사</dt><dd>1/5(화) 11:00 · 부산ABC 2층 비즈룸5</dd></div>
+        <div><dt>신청</dt><dd>1인 2명까지 신청 가능 · 부산ABC 안내데스크 현장 / 전화 접수</dd></div>
+        <div><dt>안내</dt><dd>강의 2일 전까지 취소 가능 · 예약 후 노쇼 시 2개월간 교육 프로그램 예약 불가</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="건강체험강의 나만의 정원 테라리움 (접수일 변경) 크게 보기">
+        <img src="img/busan-terrarium.jpg" alt="부산ABC 건강체험강의 나만의 정원 테라리움 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="terrarium">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_Gxhsxnn/115691484" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">정정 게시물 115691484 · 게시 37분 전(약 12-22 11:10) · 원 공지 115613948 · 확인 12-22 11:47</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>변경점</dt><dd>접수일 변경 — 12/22 예정 → ABN 전산 장애로 12/23(수) 10:00~ 현장·전화 접수(선착순) · 행사 1/5(화) 11:00</dd></div>
+          <div><dt>타겟</dt><dd>부산ABC 방문 가능 고객·신규 소비자 (체험 강의 관심 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>접수일이 12/23로 변경 · 1인 2명까지 신청, 노쇼 시 2개월 예약 제한 안내</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="gangseoDay" data-branch="강서" data-type="행사·초대" data-quick="urgent" data-start="2026-12-24T10:30:00+09:00" data-end="2026-12-24">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">강서ABC</span>
+      </div>
+      <h2 class="title">크리스마스 오픈 소비자데이</h2>
+      <p class="scope">강서ABC 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd>12/24(목) 10:30~14:00</dd></div>
+        <div><dt>내용</dt><dd>신규 ABO 환영 · 브랜드 체험·상담 · 만들기·홈카페 체험 등</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="크리스마스 오픈 소비자데이 크게 보기">
+        <img src="img/gangseo-day.jpg" alt="강서ABC 크리스마스 오픈 소비자데이 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="gangseoDay">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gSJgG/115506048" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115506048 · 게시일 표시 12월 7일 · 확인 12-22 01:15</p>
+    </article>
+
+    <article class="card" data-id="kondaeXmas" data-branch="건대" data-type="프로모션" data-quick="urgent" data-start="2026-12-24T10:00:00+09:00" data-end="2026-12-24">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">건대 A STATION 스타시티</span>
+      </div>
+      <h2 class="title">크리스마스 현장구매 이벤트</h2>
+      <p class="scope">스타시티 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd>12/24(목) 10:00부터</dd></div>
+        <div><dt>조건</dt><dd>스타시티점에서 15만 원 이상 현장 구매 시 트루콜라겐 미니 7포 1개 증정</dd></div>
+        <div><dt>안내</dt><dd>소진 시 종료</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="크리스마스 현장구매 이벤트 크게 보기">
+        <img src="img/kondae-xmas.jpg" alt="건대 A STATION 스타시티 크리스마스 구매 이벤트 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kondaeXmas">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_YxdxlUG/115677101" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115677101 · 게시일 13시간 전(약 12-21) · 확인 12-22 01:15</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/24(목) 10:00~ 스타시티점 현장구매 · 15만 원 이상 구매 시 트루콜라겐 미니 7포 1개 · 소진 시 종료</dd></div>
+          <div><dt>타겟</dt><dd>연말 선물·당일 현장 구매를 고려하는 기존 고객 (스타시티 방문 가능 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>12/24 하루 한정 · 15만 원 기준에 트루콜라겐 미니 7포 체감 증정 — 소진 시 종료, 오전 방문 권장</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="microbiome" data-branch="강서" data-type="프로모션" data-quick="urgent" data-start="2026-12-24T10:00:00+09:00" data-end="2026-12-24">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">강서ABC · 건대 A STATION 스타시티 동시 게시</span>
+      </div>
+      <h2 class="title">마이크로바이옴 3&amp;4번 ABC ONLY 프로모션</h2>
+      <p class="scope">ABC ONLY · 현장 구매</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd class="strong">2026-12-24(목) 10:00 ~ 소진 시 종료 (지점별 종료 시점 상이)</dd></div>
+        <div><dt>내용</dt><dd>마이크로바이옴 3(30포) 2개 구매 시 1개 증정 · 마이크로바이옴 4(30포) 2개 구매 시 1개 증정</dd></div>
+        <div><dt>채널</dt><dd>ABC / A STATION 현장 구매만 가능 (픽업 주문 불가) · 10:00 이후 장바구니에 담아야 적용</dd></div>
+        <div><dt>제품번호</dt><dd>345268(마이크로바이옴 3) · 345269(마이크로바이옴 4) — 이 번호로 구매해야 혜택 적용</dd></div>
+        <div><dt>가격</dt><dd>ABO 가격 104,000원 · PV/BV 53,140/94,600 (각 제품번호 기준)</dd></div>
+        <div><dt>소비기한</dt><dd>3번 2027-04-27 / 2027-07-01 · 4번 2027-05-14 / 2027-07-23 (포스터 표기)</dd></div>
+        <div><dt>안내</dt><dd>조당 횟수 제한 없음 · 영업시간 내 구매 · 단순 변심 반품 시 증정 혜택도 함께 반납</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="마이크로바이옴 3&amp;4번 ABC ONLY 프로모션 크게 보기">
+        <img src="img/microbiome.jpg" alt="마이크로바이옴 3&amp;4번 ABC ONLY 프로모션 배너: 12/24(목) 10:00~ 소진 시 종료와 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="microbiome">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gSJgG/115690697" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115690697 · 게시일 38분 전(약 12-22 10:40) · 확인 12-22 11:20</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/24(목) 10:00~ 소진 시 종료 · 마이크로바이옴 3/4 각 2개 구매 시 1개 증정(2+1) · 현장 구매만, 제품번호 345268/345269 지정</dd></div>
+          <div><dt>타겟</dt><dd>마이크로바이옴을 상시 복용하는 기존 고객의 재구매·추가 구매</dd></div>
+          <div><dt>세일즈</dt><dd>2+1 = 약 33% 체감 혜택 · 12/24 10:00 이후 장바구니에 담아야 적용, 지점별 소진 시 종료 가능</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="daeguTour" data-branch="대구" data-type="행사·초대" data-quick="urgent" data-start="2026-12-29T14:00:00+09:00" data-end="2026-12-29">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">대구ABC</span>
+      </div>
+      <h2 class="title">12월 대구ABC 오픈투어 안내</h2>
+      <p class="scope">대구ABC 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd class="strong">12/29(화) 14:00~15:00 (1시간)</dd></div>
+        <div><dt>대상</dt><dd>10명 선착순 · 신규 또는 소비자(비회원 포함)</dd></div>
+        <div><dt>내용</dt><dd>암웨이 역사·회사 소개 · 부스 체험(뉴트리라이트·아티스트리) · 25센트 라이드 · 리플렉서 1699 체험</dd></div>
+        <div><dt>접수</dt><dd>1층 인포메이션 방문 접수 또는 전화 접수 (053-655-2383)</dd></div>
+        <div><dt>장소</dt><dd>대구ABC 2층 비즈룸 1번 ROOM</dd></div>
+        <div><dt>안내</dt><dd>적정 인원 미달 시 해당 프로그램은 취소될 수 있음</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="12월 대구ABC 오픈투어 안내 크게 보기">
+        <img src="img/daegu-tour.jpg" alt="12월 대구ABC 오픈투어 안내 배너: 12/29(화) 14:00~15:00과 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="daeguTour">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_rmxdxbn/115679772" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115679772 · 게시일 21시간 전(약 12-21) · 확인 12-22 12:05</p>
+    </article>
+
+    <article class="card" data-id="daeguSale" data-branch="대구" data-type="프로모션" data-quick="urgent" data-start="2026-12-17T09:00:00+09:00" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">대구ABC</span>
+      </div>
+      <h2 class="title">대구ABC 단독 구매이벤트</h2>
+      <p class="scope">대구ABC 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd class="strong">2026-12-17(목) ~ 소진 시 종료 (종료일 미표기 · 12-22 종료 공지 없음) — 온라인 픽업예약 9시~ · 현장구매 10시~</dd></div>
+        <div><dt>10만 원</dt><dd>대구ABC에서 10만 원 이상 구매 시 g&amp;h 너리쉬 바디워시 미니(50ml) 1개 증정 (연속증정) · 1,130개 선착순</dd></div>
+        <div><dt>15만 원</dt><dd>대구ABC에서 15만 원 이상 구매 시 스크래치 즉석경품권 증정 · 인당 최대 2장 · 500장 선착순</dd></div>
+        <div><dt>경품</dt><dd>1등 아티스트리 롱제비티 리치 크림 50g(1명) · 2등 에너지 팩(3명) · 글리스터 프로액션 컴플리트 치약 200g(96명) · 비긴 미니(200명) · 프로바이오틱스 미니(200명)</dd></div>
+        <div><dt>주문</dt><dd>ABC 현장구매 / ABC 픽업예약 주문 / 장스오 ABC 픽업 주문 (SOP 주문 제외) · 타 ABC·배달 주문 불가</dd></div>
+        <div><dt>안내</dt><dd>10만 원·15만 원 혜택 중복 가능 · 기간 내 픽업 수령 완료 건만 참여 · 영수증 합산 불가 · 다른 프로모션과 중복 가능 · 반품 시 증정품 반납</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="대구ABC 단독 구매이벤트 크게 보기">
+        <img src="img/daegu-sale.jpg" alt="대구ABC 단독 구매이벤트 배너: 12/17(목)~ 소진 시 종료와 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="daeguSale">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_rmxdxbn/115591120" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115591120 · 게시일 12월 14일 · 확인 12-22 12:05</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/17(목)~ 소진 시 종료 · 10만 원 이상 시 g&amp;h 바디워시 미니 1개(연속증정, 1,130개) · 15만 원 이상 시 스크래치 즉석경품권(인당 2장, 500장) · 현장·픽업예약·장스오 픽업</dd></div>
+          <div><dt>타겟</dt><dd>대구ABC 방문 가능 고객 (연말 구매·g&amp;h 바디케어 관심 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>10만 원·15만 원 구매에 각각 즉시 증정 + 스크래치 경품 · 소진 시 종료</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="daeguAbo" data-branch="대구" data-type="정정" data-quick="corrected urgent" data-start="" data-end="2026-12-31" data-fix="1">
+      <div class="meta">
+        <span class="state state-amber">정정</span>
+        <span class="src">대구ABC</span>
+      </div>
+      <h2 class="title">[정정] 12월 신규 ABO 프로모션</h2>
+      <p class="scope">대구ABC 한정</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-01(화) ~ 12-31(목) — 현장 주문 평일 10:00~19:00 / 토 10:00~18:00 · ABC 픽업예약 주문 10:00~23:50</dd></div>
+        <div><dt>대상</dt><dd>2026년 9~12월 신규 가입 ABO 전체 (지난 9월 신규 ABO 프로모션 참여 여부 무관)</dd></div>
+        <div><dt>프로모션 1</dt><dd>ABC에서 10만 원 이상 구매 시 아티스트리 프로틴 아키텍처 크림 미니(15g) 1개 증정 — 1건당 1회, 조당 참여횟수 제한 없음</dd></div>
+        <div><dt>프로모션 2</dt><dd>프로모션 1 참여 신규 ABO 대상 추첨 — 뉴트리라이트 칼맥 디 미니(20정) 2개 · 12/31 이후 당첨자 개별 통지</dd></div>
+        <div><dt>채널</dt><dd>ABC 현장 구매 / ABC 픽업예약 주문 / ABC 장스오 픽업 주문 (SOP 픽업 예약·배달 주문 제외)</dd></div>
+        <div><dt>안내</dt><dd>픽업 시 해당 ABC에서 증정품 수령 · 결제 후 7일 내 방문(장스오 픽업은 12/31까지 수령) · 미인수 자동 반품 시 혜택 불가 · 다른 프로모션과 중복 가능 · 반품 시 증정품 반납 · 지점별 소진 시 종료 가능</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="[정정] 12월 신규 ABO 프로모션 크게 보기">
+        <img src="img/daegu-abo.jpg" alt="[정정] 12월 신규 ABO 프로모션 배너: 12/1(화)~12/31(목)과 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="daeguAbo">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_rmxdxbn/115426378" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115426378 · 게시일 12월 1일 · 확인 12-22 12:05 · 본사 프로모션 00503302(GO! SAPPORO)와 동일 건</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>변경점</dt><dd>정정 게시(대구ABC) — 9~12월 신규 ABO 전체 대상(9월 프로모션 참여 여부 무관) · 12/1~12/31 · 10만 원 이상 시 크림 미니 1개</dd></div>
+          <div><dt>타겟</dt><dd>대구ABC에서 10만 원 이상 첫 구매를 예정한 2026년 9~12월 신규 ABO</dd></div>
+          <div><dt>세일즈</dt><dd>신규 ABO 10만 원 구매에 크림 미니 1개 + 추첨 칼맥 디 미니 2개 · 12/31 마감, SOP 픽업·배달 제외</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="daeguPpt" data-branch="대구" data-type="교육·세미나" data-quick="" data-start="2026-12-07T14:00:00+09:00" data-end="2026-12-28">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">대구ABC</span>
+      </div>
+      <h2 class="title">12월 대구ABC 왕초보 PPT 교육</h2>
+      <p class="scope">대구ABC 한정</p>
+      <dl class="facts">
+        <div><dt>일정</dt><dd class="strong">2026-12-07(월) ~ 12-28(월) · 매주 월요일 14:00~16:30 (4주, 4주 모두 참석 필수)</dd></div>
+        <div><dt>장소</dt><dd>암웨이 대구점 2층 브랜드체험룸 (비전센터2)</dd></div>
+        <div><dt>대상</dt><dd>암웨이 비즈니스를 진행하는 리더·초기 ABO (선착순 12명)</dd></div>
+        <div><dt>접수</dt><dd>11/30(월) 마감 — 대구점 내방 또는 전화 (1층 인포메이션부스 053-655-2383)</dd></div>
+        <div><dt>내용</dt><dd>1주 PPT 개요·파일탭·텍스트·도형 / 2주 스마트 아트·디자이너 / 3주 표·그림·캡처·아이콘·비디오·오디오 / 4주 애니메이션·전환·사진 앨범</dd></div>
+        <div><dt>준비물</dt><dd>노트북, 마우스, 충전기 · PPT 프로그램 설치 · 마이크로소프트 계정</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="12월 대구ABC 왕초보 PPT 교육 크게 보기">
+        <img src="img/daegu-ppt.jpg" alt="12월 대구ABC 왕초보 PPT 교육 배너: 12/7~12/28 매주 월요일 14:00~16:30과 공지 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="daeguPpt">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_rmxdxbn/115295372" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115295372 · 게시일 11월 20일 · 확인 12-22 12:05 · 접수 11/30 마감</p>
+    </article>
+
+    <article class="card" data-id="hqQuickPV" data-branch="본사" data-type="프로모션" data-quick="" data-start="2026-09-01T00:00:00+09:00" data-end="2027-08-31T23:50:00+09:00">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">퀵계좌이체 결제 시 추가 10% PV 지급 프로모션 (연장)</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-09-01(화) 00:00 ~ 2027-08-31(화) 23:50 (연장)</dd></div>
+        <div><dt>대상</dt><dd>전체 ABO, 멤버 및 소비자 (소비자 주문의 PV는 상위 ABO에게 지급)</dd></div>
+        <div><dt>내용</dt><dd>퀵계좌이체로 결제 시 구매 PV의 10% 추가 PV 지급 · 전 제품(SOP 전용 제품 포함)</dd></div>
+        <div><dt>채널</dt><dd>amway.co.kr · Amway 앱 일반주문 / 온라인 픽업 예약주문 / 온라인 팩스 주문 / 선물하기 주문 / ABC 현장주문 (ARS 주문 제외)</dd></div>
+        <div><dt>안내</dt><dd>2026-08-31 종료 예정이던 프로모션을 2027-08-31(화) 23:50까지 연장</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="퀵계좌이체 결제 시 추가 10% PV 지급 프로모션 (연장) 크게 보기">
+        <img src="img/quickpv.jpg" alt="퀵계좌이체 결제 시 추가 10% PV 지급 프로모션 배너: ~2027-08-31(화) 23:50과 공식 이미지" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="hqQuickPV">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00491302&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">프로모션 00491302 · 확인 12-22 12:15</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>변경점</dt><dd>2026-08-31 종료 예정이던 프로모션을 2027-08-31(화) 23:50까지 연장 (본사 공지 00491302)</dd></div>
+          <div><dt>타겟</dt><dd>퀵계좌이체로 결제하는 모든 ABO·멤버·소비자 (월 정기 구매 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>결제수단을 퀵계좌이체로 바꾸면 구매 PV 10% 추가 — 2027-08-31까지 연장 적용</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="gangseoAtr" data-branch="강서" data-type="행사·초대" data-quick="" data-start="2026-12-07T00:00:00+09:00" data-end="2027-01-09">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">강서ABC</span>
+      </div>
+      <h2 class="title">아티스트리 피부·두피 측정 이벤트 (메이크업 쿠폰)</h2>
+      <p class="scope">강서ABC 한정</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-07(월) ~ 2027-01-09(토)</dd></div>
+        <div><dt>대상</dt><dd>신규 ABO(PF27, 2026년 9월) 또는 소비자 — 두피 또는 피부 측정 진행 시</dd></div>
+        <div><dt>혜택</dt><dd>측정자에게 포인트(Eye) 메이크업 쿠폰 증정 — 이벤트 기간 내 사전 예약 후 포인트 메이크업 + 인조 속눈썹 부착</dd></div>
+        <div><dt>안내</dt><dd>베이스·브로우·립은 완성한 상태로 참석(30분 소요 예정) · 예약 후 방문 시 쿠폰 지참 · 쿠폰 지급일 당일 사용 불가 · 양도 불가</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="아티스트리 피부·두피 측정 이벤트 (메이크업 쿠폰) 크게 보기">
+        <img src="img/gangseo-atr-event.jpg" alt="강서ABC 아티스트리 피부/두피 측정 고객 이벤트 배너: 12/7(월)~2027-01-09(토)와 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="gangseoAtr">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gSJgG/115469762" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115469762 · 게시일 12월 3일 · 확인 12-22 12:10</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>2026-12-07~2027-01-09 · 신규 ABO(PF27, 2026년 9월) 또는 소비자 두피/피부 측정 시 포인트(Eye) 메이크업 쿠폰 · 사전 예약제, 쿠폰 지급 당일 사용 불가 · 양도 불가</dd></div>
+          <div><dt>타겟</dt><dd>연말 모임(송년회·크리스마스·신년회)을 앞두고 메이크업에 관심 있는 신규 ABO·소비자</dd></div>
+          <div><dt>세일즈</dt><dd>측정 후 사전 예약하면 포인트 메이크업 + 인조 속눈썹 부착 무료 — 송년회·신년회 일정에 맞춰 예약</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="kondaeSapporo3" data-branch="건대" data-type="프로모션" data-quick="urgent" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">건대 A STATION 스타시티</span>
+      </div>
+      <h2 class="title">GO! SAPPORO 프로모션 #3 (Top 27)</h2>
+      <p class="scope">스타시티 한정</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-01(화) ~ 12-31(목)</dd></div>
+        <div><dt>대상</dt><dd>프로모션 #1에 참여한 신규 ABO 중 스타시티점 내 가장 많은 구매 건수를 기록한 Top 27</dd></div>
+        <div><dt>선물</dt><dd>1등 에너지 팩 · 2등 프로바이오틱스(90포) · 3등 엔자임바이옴(90포) · 4~27등 프로틴 아키텍처 크림·톤업 글로우 크림·바디 로션·치약 등 (등수별 1개)</dd></div>
+        <div><dt>발표</dt><dd>2027-01-11(월) 14:00 이후 — 현장 게시물 또는 카카오채널 [암웨이에이스테이션스타시티]에서 확인</dd></div>
+        <div><dt>참고</dt><dd>본사 GO! SAPPORO 프로모션(#1·#2)과 함께 진행 — #1은 ABC/A STATION에서 10만 원 이상 구매 시 증정</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="GO! SAPPORO 프로모션 #3 (Top 27) 크게 보기">
+        <img src="img/kondae-sapporo3.jpg" alt="스타시티 only GO! SAPPORO 프로모션 #3 배너: 12/1(화)~12/31(목)과 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kondaeSapporo3">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_YxdxlUG/115421131" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115421131 · 게시일 12월 1일 · 확인 12-22 12:12</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/1~12/31 · 스타시티점 #1 참여 신규 ABO 중 스타시티점 구매 건수 Top 27 · 1등 에너지 팩, 2~3등 프로바이오틱스·엔자임바이옴 90포, 4~27등 등수별 1개 · 발표 2027-01-11 14시 이후</dd></div>
+          <div><dt>타겟</dt><dd>12월 스타시티점에서 신규 ABO로 첫 구매를 준비하는 고객 (스타시티 방문 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>본사 GO! SAPPORO 혜택에 스타시티점 Top 27 추가 선물 — 12/31 전 구매 건수 쌓을수록 유리</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="kondaeTrend" data-branch="건대" data-type="교육·세미나" data-quick="urgent" data-start="2027-01-08T14:00:00+09:00" data-end="2027-01-08">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">건대 A STATION 스타시티</span>
+      </div>
+      <h2 class="title">[2027년 트렌드 코리아] 특강</h2>
+      <p class="scope">스타시티 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd class="strong">2027-01-08(금) 14:00</dd></div>
+        <div><dt>장소</dt><dd>A STATION 스타시티점 쿠킹스튜디오</dd></div>
+        <div><dt>강사</dt><dd>한국암웨이 교육부 합희연 강사</dd></div>
+        <div><dt>신청</dt><dd>2026-12-28(월) 10:00 ~ 선착순 · QR코드 예약 (대상: 모든 ABO)</dd></div>
+        <div><dt>안내</dt><dd>원활한 클래스 운영을 위해 시작 10분 이후에는 입장 불가</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="[2027년 트렌드 코리아] 특강 크게 보기">
+        <img src="img/kondae-trend2027.jpg" alt="[2027년 트렌드 코리아] 특강 배너: 2027-01-08(금) 14:00과 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kondaeTrend">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_YxdxlUG/115654669" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115654669 · 게시일 1일 전(약 12-21) · 확인 12-22 12:08</p>
+    </article>
+
+    <article class="card" data-id="daejeonDay" data-branch="대전" data-type="행사·초대" data-quick="urgent" data-start="2026-12-22T14:00:00+09:00" data-end="2026-12-22T16:00:00+09:00">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">대전ABC 인스타그램</span>
+      </div>
+      <h2 class="title">대전ABC 오픈 소비자데이</h2>
+      <p class="scope">대전ABC 한정</p>
+      <dl class="facts">
+        <div><dt>일시</dt><dd class="strong">2026-12-22(화) 14:00~16:00 (오늘)</dd></div>
+        <div><dt>대상</dt><dd>소비자(미가입) 및 2026년 3월 이후 가입 ABO — 소비자+ABO 동반 방문 체험</dd></div>
+        <div><dt>장소</dt><dd>대전ABC 교육장 C룸 및 브랜드부스</dd></div>
+        <div><dt>체험</dt><dd>아티스트리 두피 측정·상담 / 더마아키텍트 체험 / 뉴트리라이트 인바디 측정·상담 / 리플렉서 1699 &amp; L400 셀프 체험</dd></div>
+        <div><dt>혜택</dt><dd>체험 완료(스탬프 4개) 시 웰컴키트(g&amp;h 미니 4종 세트) · 당일 10:00~ 5만 원 이상 구매 시 g&amp;h 바디워시 미니 증정(소진 시 종료, 모든 ABO)</dd></div>
+        <div><dt>안내</dt><dd>인포메이션에서 명찰 수령 후 체험 진행 · 스탬프 4개 완료 후 명찰 반납 시 웰컴키트 제공</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="대전ABC 오픈 소비자데이 크게 보기">
+        <img src="img/daejeon-consumer-day.jpg" alt="대전ABC 오픈 소비자데이 인스타그램 포스터: 12월 22일 오후 2시~4시" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="daejeonDay">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/amway_daejeon_abc/p/DgwAhaGhc-L/" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">인스타그램 DgwAhaGhc-L · 게시일 12월 9일(12월 10일 수정) · 확인 12-22 12:15</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/22(화) 14:00~16:00 · 소비자 및 26년 3월 이후 가입 ABO · 4종 체험 + 스탬프 4개 시 웰컴키트(g&amp;h 미니 4종) · 당일 5만 원 이상 구매 시 g&amp;h 바디워시 미니 증정(10:00~, 소진 시 종료)</dd></div>
+          <div><dt>타겟</dt><dd>대전ABC 방문 가능한 신규 ABO(2026년 3월 이후 가입)와 초대 소비자</dd></div>
+          <div><dt>세일즈</dt><dd>오늘 14~16시 한정 — 체험 4개 스탬프로 웰컴키트, 당일 5만 원 구매 시 바디워시 미니 증정</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="hwanseung" data-branch="본사" data-type="프로모션" data-quick="urgent" data-start="2026-11-02T09:00:00+09:00" data-end="2026-12-31T23:50:00+09:00">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 뉴스그램</span>
+      </div>
+      <h2 class="title">환승에어 필터 패키지 프로모션</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>마감</dt><dd class="strong">2026-12-31(목) 23:50</dd></div>
+        <div><dt>기간</dt><dd>2026-11-02(월) 09:00 ~ 12-31(목) 23:50</dd></div>
+      </dl>
+      <div class="models" role="list" aria-label="환승에어 필터 패키지 3종">
+        <div class="model" role="listitem">
+          <div class="model-top"><span class="m-name">엣모스피어</span><span class="m-price">334,000원</span></div>
+          <div class="m-sub">PV 153,200 · BV 272,700 · SKU [3735] 321551</div>
+        </div>
+        <div class="model" role="listitem">
+          <div class="model-top"><span class="m-name">엣모스피어 스카이</span><span class="m-price">349,000원</span></div>
+          <div class="m-sub">PV 160,900 · BV 286,400 · SKU [3736] 321552</div>
+        </div>
+        <div class="model" role="listitem">
+          <div class="model-top"><span class="m-name">엣모스피어 블루</span><span class="m-price">220,000원</span></div>
+          <div class="m-sub">PV 84,270 · BV 150,000 · SKU [3738] 321553</div>
+        </div>
+      </div>
+      <button type="button" class="poster" aria-label="환승에어 필터 패키지 프로모션 크게 보기">
+        <img src="img/hwanseung-banner.jpg" alt="환승에어 필터 패키지 프로모션 배너: 마감 12/31(목) 23:50과 공식 포스터" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="hwanseung">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496301&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00496301 · 원문 포스터 기준 정보 · 확인 12-22</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>마감 12/31(목) 23:50 · 엣모스피어 3종(기본·스카이·블루) 패키지 · SKU [3735]/[3736]/[3738]</dd></div>
+          <div><dt>타겟</dt><dd>공기청정기(엣모스피어) 보유 고객의 연말 필터 교체 수요</dd></div>
+          <div><dt>세일즈</dt><dd>연말 23:50 마감 임박 · 보유 모델 SKU를 확인해 12/31 전 주문하도록 안내</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="core" data-branch="본사" data-type="정정" data-quick="corrected" data-start="" data-end="" data-fix="1">
+      <div class="meta">
+        <span class="state state-amber">정정</span>
+        <span class="src">본사 소식 모아보기</span>
+      </div>
+      <h2 class="title">[정정공지#3] CORE 프로모션</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026-12-15(화) 09:00 ~ 소진 시 종료</dd></div>
+        <div><dt>구분</dt><dd>정정공지 3차 — 변경 내용은 원문에서 확인</dd></div>
+        <div><dt>게시일</dt><dd>원문에 표기 없음</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="[정정공지#3] CORE 프로모션 크게 보기">
+        <img src="img/core.jpg" alt="[정정공지#3] CORE 프로모션 배너: 12/15 09:00~ 소진 시 종료와 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="core">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00501302&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00501302 · 게시일 표기 없음 · 확인 12-22</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>변경점</dt><dd>정정공지 3차 공개 — 변경 내용은 원문에서 확인 · 12/15 09:00~ 소진 시 종료</dd></div>
+          <div><dt>타겟</dt><dd>CORE 제품을 정기 구매하는 기존 고객 및 CORE 챌린지 참여 팀</dd></div>
+          <div><dt>세일즈</dt><dd>CORE 챌린지(1/4 팀 구성 마감)와 묶어 안내 — 챌린지 구매 시 스포츠타월 추가 혜택</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="gangseoParking" data-branch="강서" data-type="주차" data-quick="" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">강서ABC</span>
+      </div>
+      <h2 class="title">강서ABC 추가 무료주차 지원 안내</h2>
+      <p class="scope">강서ABC 한정</p>
+      <dl class="facts">
+        <div><dt>기본</dt><dd>하루 3시간</dd></div>
+        <div><dt>추가 1시간</dt><dd>수·목 14:00~17:00 · 당일 1만 원 이상 구매 후 출차 시 영수증 제시</dd></div>
+        <div><dt>12월 한정</dt><dd>2시간 추가 — 신규 ABO 또는 소비자 동반 방문의 부스 측정·교육장 이용 조건(원문 확인) · 두 혜택의 중복 적용 여부는 확인되지 않음</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="강서ABC 추가 무료주차 지원 안내 크게 보기">
+        <img src="img/gangseo-parking.jpg" alt="강서ABC 추가 무료주차 지원 안내 공식 이미지" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="gangseoParking">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gSJgG/115505926" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">게시물 115505926 · 게시일 표시 12월 7일 · 확인 12-22 01:15</p>
+    </article>
+
+    <article class="card" data-id="achieve" data-branch="본사" data-type="신제품" data-quick="newproduct urgent" data-start="2026-12-24T09:00:00+09:00" data-end="">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">본사 신제품</span>
+      </div>
+      <h2 class="title">2026 어치브 출시</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>출시</dt><dd class="strong">2026-12-24(목) 09:00</dd></div>
+        <div><dt>제품</dt><dd>한국암웨이 연간 레코그니션북 '2026 ACHIEVE' — PF26 뉴 다이아몬드 이상 리더 인터뷰 수록</dd></div>
+        <div><dt>가격</dt><dd>ABO가격 5,000원 · VPS 4684 · SKU 344684K</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="2026 어치브 출시 크게 보기">
+        <img src="img/achieve.jpg" alt="2026 어치브 출시 배너: 출시 12/24(목) 09:00과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="achieve">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00354102&amp;noticeType=NEW_PRODUCT" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00354102 · 확인 12-22 10:40</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/24(목) 09:00 출시 · 5,000원 · VPS 4684 · SKU 344684K</dd></div>
+          <div><dt>타겟</dt><dd>레코그니션북을 매년 구매하는 ABO·리더 (PF26 리더 인터뷰 관심)</dd></div>
+          <div><dt>세일즈</dt><dd>연간 레코그니션북 5,000원 — 12/24 09:00 오픈, 연초 사업 계획 자료</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="gut" data-branch="본사" data-type="신제품" data-quick="newproduct" data-start="2027-01-05T09:00:00+09:00" data-end="">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">본사 신제품</span>
+      </div>
+      <h2 class="title">빈틈없는 장 솔루션 선물세트 출시</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>출시</dt><dd class="strong">2027-01-05(화) 09:00</dd></div>
+        <div><dt>구성</dt><dd>비긴(데일리 장 건강 스타터) + 프로바이오틱스</dd></div>
+        <div><dt>가격</dt><dd>ABO가격 116,000원 · PV/BV 59,210/105,400 · VPS 4296 · SKU 344190K</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="빈틈없는 장 솔루션 선물세트 출시 크게 보기">
+        <img src="img/gut.jpg" alt="빈틈없는 장 솔루션 선물세트 출시 배너: 출시 2027-01-05(화) 09:00과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="gut">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00355101&amp;noticeType=NEW_PRODUCT" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00355101 · 확인 12-22 10:38</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>2027-01-05(화) 09:00 출시 · 비긴+프로바이오틱스 · 116,000원 · PV/BV 59,210/105,400 · SKU 344190K</dd></div>
+          <div><dt>타겟</dt><dd>장 건강 관심 고객·설 명절 선물세트 수요</dd></div>
+          <div><dt>세일즈</dt><dd>2027-01-05 출시 · 비긴+프로바이오틱스 세트 116,000원 — 신년 선물세트로 안내</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="corechallenge" data-branch="본사" data-type="프로모션" data-quick="urgent" data-start="2026-12-15T00:00:00+09:00" data-end="2027-02-04">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 공지사항</span>
+      </div>
+      <h2 class="title">CORE 챌린지</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>팀 구성</dt><dd class="strong">12/15(화) ~ 2027-01-04(월) 23:50 (12/31까지 팀 구성 완료 권장)</dd></div>
+        <div><dt>미션</dt><dd>2027-01-05(화) ~ 02-04(목) · 31일간</dd></div>
+        <div><dt>방식</dt><dd>팀 5인 이상(ABO·Member·등록 소비자) · 31일간 팀 인증률 80% 이상이면 성공</dd></div>
+        <div><dt>보상</dt><dd>프로틴 아키텍처 크림 미니 1개(전원) · CORE 프로모션 제품 구매 시 CORE 리미티드 스포츠타월 추가</dd></div>
+        <div><dt>안내</dt><dd>팀장은 ABO 누구나 가능 · 2027-01-05 00시부터 팀 변경 불가</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="CORE 챌린지 크게 보기">
+        <img src="img/corechallenge.jpg" alt="CORE 챌린지 배너: 팀 구성 ~1/4(월) 23:50과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="corechallenge">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01315601&amp;noticeType=SHOPPING" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 01315601 · 작성일 2026-12-03 · 확인 12-22 10:44</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>팀 5인 이상(ABO·Member·등록 소비자) · 팀 구성 12/15~1/4 23:50 · 미션 1/5~2/4 31일 · 인증률 80% 이상 성공</dd></div>
+          <div><dt>타겟</dt><dd>CORE 제품을 쓰는 팀 단위 고객·초기 ABO (팀장은 ABO 누구나 가능)</dd></div>
+          <div><dt>세일즈</dt><dd>팀 구성 1/4 23:50 마감 · 성공 시 프로틴 아키텍처 크림 미니 전원 + CORE 구매 시 스포츠타월 추가</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="sapporo" data-branch="본사" data-type="프로모션" data-quick="urgent" data-start="2026-12-01T09:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">GO! SAPPORO 신규 ABO 프로모션</h2>
+      <p class="scope">ABC ONLY · 현장·픽업</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-01(화) ~ 12-31(목)</dd></div>
+        <div><dt>대상</dt><dd>2026년 9~12월 신규 가입 ABO (ABC Only)</dd></div>
+        <div><dt>증정</dt><dd>ABC에서 10만 원 이상 구매 시 아티스트리 프로틴 아키텍처 크림 미니(15g) 1개 · 건당 1회</dd></div>
+        <div><dt>추가 추첨</dt><dd>프로모션 #1 참여 신규 ABO 중 추첨으로 칼맥 디 미니(20정) 2개</dd></div>
+        <div><dt>채널</dt><dd>ABC 현장구매 · ABC 픽업예약주문 · ABC 장스오 픽업 (배달 주문·SOP 픽업 제외)</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="GO! SAPPORO 신규 ABO 프로모션 크게 보기">
+        <img src="img/sapporo.jpg" alt="GO! SAPPORO 신규 ABO 프로모션 배너: 12/1~12/31과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="sapporo">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503302&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00503302 · 확인 12-22 10:45</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/1~12/31 · 2026년 9~12월 신규 ABO · ABC에서 10만 원 이상 구매 시 프로틴 아키텍처 크림 미니(15g) 1개 · 픽업예약·장스오 픽업 포함(배달 제외)</dd></div>
+          <div><dt>타겟</dt><dd>2026년 9~12월 신규 가입 ABO (첫 구매·10만 원 이상 구매 예정 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>신규 ABO 10만 원 구매에 크림 미니 증정 + 추첨 2027명 추가 혜택 · 12/31 마감</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="immunity" data-branch="본사" data-type="프로모션" data-quick="" data-start="2026-12-03T09:00:00+09:00" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">이뮤니티 에키네시아 면역 케어 프로모션</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-03(목) 09:00 ~ 소진 시 종료</dd></div>
+        <div><dt>구성</dt><dd>이뮤니티 에키네시아 56포 + 14포 구매 시 → 프로바이오틱스 미니(10포) 2개 + 올데이 비타민 C 플러스 미니(10정) 1개 증정</dd></div>
+        <div><dt>가격</dt><dd>ABO가격 168,000원 · PV/BV 85,840/152,800 · VPS 4292 · SKU 343638</dd></div>
+        <div><dt>안내</dt><dd>조당 구매 제한 10개 · 소진 시 종료 · ABC 현장판매 10:00부터</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="이뮤니티 에키네시아 면역 케어 프로모션 크게 보기">
+        <img src="img/immunity.jpg" alt="이뮤니티 에키네시아 면역 케어 프로모션 배너: 12/3(목) 09:00~ 소진 시 종료와 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="immunity">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00500301&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00500301 · 확인 12-22 10:46</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>12/3 09:00~ 소진 시 종료 · 56포+14포 구매 시 프로바이오틱스 미니 2개 + 올데이 비타민C 미니 1개 · ABO가격 168,000원 · 조당 10개 제한</dd></div>
+          <div><dt>타겟</dt><dd>환절기 면역·건강 관리를 원하는 기존 고객 (에키네시아 상시 복용 고객 재구매)</dd></div>
+          <div><dt>세일즈</dt><dd>면역 케어 시즌 한정 · 168,000원 구매에 미니 3종 동시 증정, 소진 시 종료</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="cardEvent" data-branch="본사" data-type="카드" data-quick="urgent" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 카드 혜택</span>
+      </div>
+      <h2 class="title">암웨이 현대카드 12월 이달의 이벤트</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-01(화) ~ 12-31(목)</dd></div>
+        <div><dt>이벤트 1</dt><dd>암웨이에서 10만 원 이상 이용 시 10% 캐시백(최대 10만 원) — 일시불 합산, 응모 필요</dd></div>
+        <div><dt>대상</dt><dd>기소지 회원 중 직전 6개월(2026-06-01~11-30) 모든 현대카드 결제 이력이 없는 회원 · 본인 1회</dd></div>
+        <div><dt>이벤트 2</dt><dd>GS칼텍스 리터당 60M 적립 / 80M 사용 (1일 2회, 1회 최대 10만 원)</dd></div>
+        <div><dt>이벤트 3</dt><dd>스마트페이 최대 36개월 장기할부 + 2% A포인트 적립</dd></div>
+        <div><dt>지급</dt><dd>캐시백은 2027년 1월 말경 본인 명의 결제 계좌로 입금</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="암웨이 현대카드 12월 이달의 이벤트 크게 보기">
+        <img src="img/card.jpg" alt="암웨이 현대카드 12월 이달의 이벤트 배너: 10% 캐시백 · 12/1~31과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="cardEvent">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/card-benefit?tab_id=cardBenefitAffiliate" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">카드 혜택 · 확인 12-22 10:47</p>
+    </article>
+
+    <article class="card" data-id="sapporoCounsel" data-branch="본사" data-type="교육·세미나" data-quick="" data-start="" data-end="" data-check="1">
+      <div class="meta">
+        <span class="state state-violet">확인 필요</span>
+        <span class="src">본사 공지사항(비즈니스)</span>
+      </div>
+      <h2 class="title">Go! Sapporo! 특별 상담 프로그램 안내</h2>
+      <p class="scope">전국 · 플래티넘 이상 리더</p>
+      <dl class="facts">
+        <div><dt>대상</dt><dd class="strong">플래티넘 이상 리더 전용</dd></div>
+        <div><dt>안내</dt><dd>로그인 계정으로는 플래티넘 이상 리더만 열람 가능 — 상세 내용은 원문에서 확인</dd></div>
+        <div><dt>게시일</dt><dd>확인 시점 소식 모아보기 상위 노출 · 작성일 표기 확인 안 됨</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="Go! Sapporo! 특별 상담 프로그램 안내 크게 보기">
+        <img src="img/sapporo-counsel.jpg" alt="Go! Sapporo! 특별 상담 프로그램 안내 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="sapporoCounsel">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314606&amp;noticeType=BUSINESS" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 01314606 · 확인 12-22 10:42</p>
+    </article>
+
+    <article class="card" data-id="kimchi" data-branch="본사" data-type="정정" data-quick="corrected urgent" data-start="" data-end="2026-12-31T23:50:00+09:00" data-fix="1">
+      <div class="meta">
+        <span class="state state-amber">정정</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">[정정공지] 종가 김치 프로모션</h2>
+      <p class="scope">온라인·배달 전용</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">11/1(일) 09:00 ~ 12/31(목) 23:50 (배달 한정)</dd></div>
+        <div><dt>정정</dt><dd>기간 연장 — 11/30(월) 23:50 → 12/31(목) 23:50</dd></div>
+        <div><dt>구성</dt><dd>종가 김치 5종 중 2개 구매 시 종가 묵은지 400g 증정</dd></div>
+        <div><dt>주문</dt><dd>온라인·앱·A Cliks·전화·ARS (ABC 픽업예약·현장·온라인 팩스 제외) · 김치 총 수량 짝수(2, 4, 6…)만 주문 가능</dd></div>
+        <div><dt>가격</dt><dd>포기김치 4.5kg 42,000원 · 총각김치 3.5kg 40,500원 · 열무김치 3.5kg 37,500원 · 갓김치 1kg 19,300원 · 파김치 1.2kg 32,100원</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="[정정공지] 종가 김치 프로모션 크게 보기">
+        <img src="img/kimchi.jpg" alt="종가 김치 프로모션 정정 공지 배너: ~12/31(목) 23:50과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kimchi">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00498301&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00498301 · 정정공지 · 확인 12-22 10:48</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>변경점</dt><dd>정정공지 — 기간 연장(11/30 23:50 → 12/31 23:50) · 배달 한정 · 5종 중 2개 구매 시 묵은지 400g 증정</dd></div>
+          <div><dt>타겟</dt><dd>연말 김치·반찬 대량 구매 고객 (배달 주문 고객)</dd></div>
+          <div><dt>세일즈</dt><dd>12/31 23:50까지 연장 · 김치 2개 구매 시 묵은지 400g 증정, 짝수 수량만 주문 가능</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="optimist" data-branch="본사" data-type="프로모션" data-quick="urgent" data-start="2026-11-02T09:00:00+09:00" data-end="2026-12-31T23:50:00+09:00">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">옵티미스트 안심촉촉 프로모션</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-11-02(월) 09:00 ~ 12-31(목) 23:50</dd></div>
+        <div><dt>구성</dt><dd>옵티미스트 1개 구매 시 워셔블 필터 1개 증정</dd></div>
+        <div><dt>가격</dt><dd>ABO가격 450,000원 · PV/BV 183,880/327,300 · VPS 3927 · SKU 266698</dd></div>
+        <div><dt>안내</dt><dd>소진 시 종료 가능 · 다른 프로모션과 중복 적용 가능</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="옵티미스트 안심촉촉 프로모션 크게 보기">
+        <img src="img/optimist.jpg" alt="옵티미스트 안심촉촉 프로모션 배너: ~12/31(목) 23:50과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="optimist">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496303&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00496303 · 확인 12-22 10:48</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>11/2 09:00~12/31 23:50 · 옵티미스트 1개 구매 시 워셔블 필터 1개 증정 · 450,000원 · 다른 프로모션과 중복 가능</dd></div>
+          <div><dt>타겟</dt><dd>가습기·옵티미스트 구매를 고려하는 신규 고객, 겨울 건조 시즌 홈리빙 수요</dd></div>
+          <div><dt>세일즈</dt><dd>12/31 23:50 마감 · 45만 원 구매에 워셔블 필터 무료 증정 + 타 프로모션 중복 가능</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="program369" data-branch="본사" data-type="프로모션" data-quick="" data-start="2026-09-01T00:00:00+09:00" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 공지사항</span>
+      </div>
+      <h2 class="title">2027 회계연도 신규 ABO 성공공식 369 프로그램</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>구분</dt><dd>2027 회계연도 신규 ABO 대상 · 조회권한 ABO</dd></div>
+        <div><dt>3</dt><dd>신규 가입 당월 10만 원 이상 구매 시 → 다음 2개월 내 재구매용 5,000원 할인 쿠폰</dd></div>
+        <div><dt>6</dt><dd>신규 가입 포함 6개월 이내 장바구니 스마트 오더 첫 구매 시 5,000원 자동 할인</dd></div>
+        <div><dt>9</dt><dd>PF27 최초 브론즈 파운데이션 달성 시 → 12개월 내 3만 원 암웨이 바우처 최대 9장</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="2027 회계연도 신규 ABO 성공공식 369 프로그램 크게 보기">
+        <img src="img/program369.jpg" alt="2027 회계연도 신규 ABO 성공공식 369 프로그램 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="program369">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01269607&amp;noticeType=SHOPPING" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 01269607 · 작성일 2026-06-22 · 확인 12-22 10:49</p>
+    </article>
+
+    <article class="card" data-id="dreamhigh" data-branch="본사" data-type="프로모션" data-quick="" data-start="2026-09-01T00:00:00+09:00" data-end="2027-08-31T23:50:00+09:00">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">장바구니 스마트 오더 드림하이 프로모션</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-09-01(화) ~ 2027-08-31(화)</dd></div>
+        <div><dt>혜택</dt><dd>장스오 30만 원 이상 주문마다 10,000 ACM 추가 지급 (월 최대 1회, 익월 1일 지급)</dd></div>
+        <div><dt>기본 혜택</dt><dd>2~5회차 5,000 ACM · 6~11회차 10,000 ACM · 12~24회차 15,000 ACM</dd></div>
+        <div><dt>신규 ABO</dt><dd>가입 6개월 이내 장스오 가입 시 첫 구매 5,000원 할인</dd></div>
+        <div><dt>안내</dt><dd>단건 30만 원 이상 기준(합산 불가) · 취소·반품액 제외</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="장바구니 스마트 오더 드림하이 프로모션 크게 보기">
+        <img src="img/dreamhigh.jpg" alt="장바구니 스마트 오더 드림하이 프로모션 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="dreamhigh">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00485303&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00485303 · 확인 12-22 10:49</p>
+      <aside class="intel" aria-label="내부 참고">
+        <p class="intel-cap">내부 참고 · 공유 문자에 포함되지 않음</p>
+        <dl class="intel-rows">
+          <div><dt>핵심 조건</dt><dd>2026-09-01~2027-08-31 · 장스오 30만 원 이상 주문마다 10,000 ACM 추가(월 1회) · 회차별 ACM 별도</dd></div>
+          <div><dt>타겟</dt><dd>장바구니 스마트 오더(장스오)를 반복 이용하는 ABO·고객</dd></div>
+          <div><dt>세일즈</dt><dd>30만 원 이상 주문 시 매월 10,000 ACM + 회차별 ACM, 2027-08-31까지 연중 적용</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <article class="card" data-id="annualfee" data-branch="본사" data-type="카드" data-quick="urgent" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 프로모션</span>
+      </div>
+      <h2 class="title">암웨이 현대카드 12월 연회비 이벤트</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-01(화) ~ 12-31(목)</dd></div>
+        <div><dt>혜택</dt><dd>응모 + 암웨이 현대카드 최초 발급 시 첫 해 연회비 100% 캐시백 (연회비 30,000원)</dd></div>
+        <div><dt>대상</dt><dd>직전 6개월(2026-06-01~11-30) 모든 현대카드 결제 이력이 없는 최초 발급 회원 · 1인 1회</dd></div>
+        <div><dt>방법</dt><dd>STEP 1 이벤트 응모 → STEP 2 카드 최초 발급(발급일 기준 12/1~31) → STEP 3 2027년 1월 말경 입금</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="암웨이 현대카드 12월 연회비 이벤트 크게 보기">
+        <img src="img/annualfee.jpg" alt="암웨이 현대카드 12월 연회비 이벤트 배너: 12/1~12/31과 공식 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="annualfee">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503301&amp;noticeType=PROMOTION" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지번호 00503301 · 확인 12-22 10:50</p>
+    </article>
+
+    <article class="card" data-id="omega" data-branch="본사" data-type="품절·단종" data-quick="urgent" data-start="2026-12-23T00:00:00+09:00" data-end="2026-12-23">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">본사 일시품절/단종</span>
+      </div>
+      <h2 class="title">아티스트리 스킨 뉴트리션 오메가 드롭스 (20ml)</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>구매 가능</dt><dd class="strong">2026-12-23(수) (일시품절일 2026-12-17)</dd></div>
+        <div><dt>가격</dt><dd>68,000원 · PV/BV 34,720/61,800 · VPS 4167 · SKU 128047K</dd></div>
+        <div><dt>상태</dt><dd>일시품절(신제품) — 재입고 알림 신청 가능</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="아티스트리 스킨 뉴트리션 오메가 드롭스 (20ml) 크게 보기">
+        <img src="img/stock-omega.jpg" alt="아티스트리 스킨 뉴트리션 오메가 드롭스 일시품절 배너: 12/23(수) 구매 가능" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="omega">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/shop/beauty/skin-care/skin-care-serum-ample/p/128047K" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">일시품절 · VPS 4167 · 확인 12-22 10:51</p>
+    </article>
+
+    <article class="card" data-id="cushion" data-branch="본사" data-type="품절·단종" data-quick="urgent" data-start="2026-12-24T00:00:00+09:00" data-end="2026-12-24">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">본사 일시품절/단종</span>
+      </div>
+      <h2 class="title">아티스트리 퓨처 글로우 쿠션 리필 21호 (15g)</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>구매 가능</dt><dd class="strong">2026-12-24(목)</dd></div>
+        <div><dt>가격</dt><dd>24,000원 · PV/BV 12,250/21,800 · VPS 3928 · SKU 127562K</dd></div>
+        <div><dt>상태</dt><dd>일시품절 — 재입고 알림 신청 가능 (SPF50+/PA++++)</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="아티스트리 퓨처 글로우 쿠션 리필 21호 (15g) 크게 보기">
+        <img src="img/stock-cushion.jpg" alt="아티스트리 퓨처 글로우 쿠션 리필 21호 일시품절 배너: 12/24(목) 구매 가능" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="cushion">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/shop/beauty/makeup/base-makeup/cushion-foundations/p/127562K" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">일시품절 · VPS 3928 · 확인 12-22 10:51</p>
+    </article>
+
+    <article class="card" data-id="cutlery" data-branch="본사" data-type="품절·단종" data-quick="urgent" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 일시품절/단종</span>
+      </div>
+      <h2 class="title">쿡웨어 메이트 디너+디저트 커트러리 셀렉션</h2>
+      <p class="scope">전국</p>
+      <dl class="facts">
+        <div><dt>단종 예정</dt><dd class="strong">2026-12-31(목)</dd></div>
+        <div><dt>가격</dt><dd>154,000원 · PV/BV 78,650/70,000 · VPS 4129 · SKU 341069K</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="쿡웨어 메이트 디너+디저트 커트러리 셀렉션 크게 보기">
+        <img src="img/end-cutlery.jpg" alt="쿡웨어 메이트 디너+디저트 커트러리 셀렉션 단종 예정 배너: 12/31(목)" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="cutlery">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/shop/one-for-one/seasonal/seasonal-etc/p/341069K" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">단종 예정 · VPS 4129 · 확인 12-22 10:52</p>
+    </article>
+
+    <article class="card" data-id="seminar401" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-16T10:00:00+09:00" data-end="2026-12-24">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 비즈니스 세미나</span>
+      </div>
+      <h2 class="title">한국암웨이 Recognition &amp; Talk (12/23~24)</h2>
+      <p class="scope">전국 · 지점별 일정</p>
+      <dl class="facts">
+        <div><dt>일정</dt><dd class="strong">12/23(수) 10:00·20:00 분당ABC / 12/24(목) 10:00 청주ABC / 12/24(목) 14:00·14:30 강서ABC — Amway Talk &amp; Talk</dd></div>
+        <div><dt>종료</dt><dd>12/16~12/21 일정 종료</dd></div>
+        <div><dt>안내</dt><dd>번호 401001 · 작성일 2026-12-15(화) · 조회권한 ABO</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="한국암웨이 Recognition &amp; Talk (12/23~24) 크게 보기">
+        <img src="img/seminar-401001.jpg" alt="한국암웨이 Recognition &amp; Talk 12/16~12/24 일정표 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="seminar401">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=401001&amp;noticeType=EVENT_EDUCATION&amp;page=0" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">비즈니스 세미나 401001 · 확인 12-22 10:53</p>
+    </article>
+
+    <article class="card" data-id="seminar402" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-26T10:00:00+09:00" data-end="2026-12-28">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">본사 비즈니스 세미나</span>
+      </div>
+      <h2 class="title">한국암웨이 Recognition &amp; Talk (12/26~28)</h2>
+      <p class="scope">전국 · 지점별 일정</p>
+      <dl class="facts">
+        <div><dt>12/26(토)</dt><dd class="strong">10:00 Amway Talk &amp; Talk · 분당ABC / 14:00 Talk &amp; Talk · 대구 북구 검단동 / 16:00 Recognition &amp; Talk · 판교 더블트리</dd></div>
+        <div><dt>12/27(일)</dt><dd>15:00 Amway Recognition &amp; Talk · 그랜드 머큐어 호텔</dd></div>
+        <div><dt>12/28(월)</dt><dd>온라인 Amway Talk &amp; Talk · https://www.youtube.com/@amway-q4k</dd></div>
+        <div><dt>안내</dt><dd>번호 402001 · 작성일 2026-12-22(화) · 조회권한 ABO</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="한국암웨이 Recognition &amp; Talk (12/26~28) 크게 보기">
+        <img src="img/seminar-402001.jpg" alt="한국암웨이 Recognition &amp; Talk 12/26~12/28 일정표 배너" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="seminar402">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=402001&amp;noticeType=EVENT_EDUCATION&amp;page=0" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">비즈니스 세미나 402001 · 확인 12-22 10:53</p>
+    </article>
+
+    <article class="card" data-id="kakaoMg" data-branch="본사" data-type="신제품" data-quick="" data-start="" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 카카오채널 한국암웨이</span>
+      </div>
+      <h2 class="title">뉴트리라이트 마그네슘+릴랙스</h2>
+      <p class="scope">전국 · 공식 카카오채널 한국암웨이</p>
+      <dl class="facts">
+        <div><dt>게시</dt><dd class="strong">2026-05-26(화) · 본사 공식 카카오채널 (카드뉴스 10장)</dd></div>
+        <div><dt>제품</dt><dd>뉴트리라이트 마그네슘+릴랙스 — 건강기능식품 · 90 g(3 g x 10포 x 3팩)</dd></div>
+        <div><dt>구성</dt><dd>3중 설계 포뮬러 — 테아닌(스트레스로 인한 긴장 완화) · 비타민 B6(에너지 UP) · 마그네슘(근육·신경 기능 유지)</dd></div>
+        <div><dt>섭취</dt><dd>1회 1포, 1일 1회 · 하루 한 포 · 자몽캐모마일 맛</dd></div>
+        <div><dt>안내</dt><dd>2026년 5월 게시된 상시 참고용 제품 소개 글 · 가격·판매 기간은 게시물에 표기 없음 — 원문에서 확인</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="뉴트리라이트 마그네슘+릴랙스 크게 보기">
+        <img src="img/kakao-mg.jpg" alt="뉴트리라이트 마그네슘+릴랙스 배너: 2026-05-26 게시 · 하루 한 포와 공식 카드뉴스 첫 장" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kakaoMg">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gUwyxl/113427842" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">본사 카카오채널 게시물 113427842 · 게시 2026-05-26 · 확인 12-22 14:52</p>
+    </article>
+
+    <article class="card" data-id="kakaoCard" data-branch="본사" data-type="카드" data-quick="" data-start="" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 카카오채널 한국암웨이</span>
+      </div>
+      <h2 class="title">암웨이 현대카드 혜택 안내</h2>
+      <p class="scope">전국 · 공식 카카오채널 한국암웨이</p>
+      <dl class="facts">
+        <div><dt>게시</dt><dd class="strong">2026-05-23(토) · 본사 공식 카카오채널</dd></div>
+        <div><dt>적립</dt><dd>암웨이 이용 금액 2% A포인트 + 1.5% M포인트 (전월 실적·한도 조건 제한 없음)</dd></div>
+        <div><dt>가맹점</dt><dd>국내외 가맹점 1% M포인트 적립 (전월 실적 50만 원 이상 · 적립 한도 없음)</dd></div>
+        <div><dt>전환</dt><dd>M포인트를 암웨이 A포인트로 전환 — 1.5 M포인트 = 1 A포인트</dd></div>
+        <div><dt>연회비</dt><dd>국내전용 / 국내외겸용(Visa) 30,000원</dd></div>
+        <div><dt>신청</dt><dd>암웨이 회원은 누구나 신청 가능 · 카드 혜택·이용 조건은 원문에서 확인</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="암웨이 현대카드 혜택 안내 크게 보기">
+        <img src="img/kakao-card-benefit.jpg" alt="암웨이 현대카드 혜택 안내 배너: 2026-05-23 게시와 공식 카드 이미지" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kakaoCard">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gUwyxl/113429067" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">본사 카카오채널 게시물 113429067 · 게시 2026-05-23 · 확인 12-22 14:52</p>
+    </article>
+
+    <article class="card" data-id="kakaoClenser" data-branch="본사" data-type="신제품" data-quick="" data-start="" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 카카오채널 한국암웨이</span>
+      </div>
+      <h2 class="title">리뉴잉 포밍 클렌저</h2>
+      <p class="scope">전국 · 공식 카카오채널 한국암웨이</p>
+      <dl class="facts">
+        <div><dt>게시</dt><dd class="strong">2026-05-22(금) · 본사 공식 카카오채널 (영상 53초)</dd></div>
+        <div><dt>구성</dt><dd>모나리자의 더블 클렌징 루틴 — 1차 미셀라 메이크업 리무버 클렌저, 2차 리뉴잉 포밍 클렌저</dd></div>
+        <div><dt>내용</dt><dd>1차로 눈가·입술 메이크업을 클렌징하고, 2차는 쫀쫀한 거품으로 한 번 더 세정</dd></div>
+        <div><dt>안내</dt><dd>2026년 5월 게시된 상시 참고용 제품 소개 영상 · 상세 사용법은 원문 영상에서 확인</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="리뉴잉 포밍 클렌저 크게 보기">
+        <img src="img/kakao-clenser.jpg" alt="리뉴잉 포밍 클렌저 배너: 2026-05-22 게시 · 영상 53초와 공식 영상 썸네일" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="kakaoClenser">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_gUwyxl/113427517" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">본사 카카오채널 게시물 113427517 · 게시 2026-05-22 · 확인 12-22 14:52</p>
+    </article>
+
+    <article class="card" data-id="coreLive" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-23T20:00:00+09:00" data-end="2026-12-23T21:00:00+09:00">
+      <div class="meta">
+        <span class="state state-blue">예정</span>
+        <span class="src">본사 공지사항</span>
+      </div>
+      <h2 class="title">[스페셜 온라인 교육] 운동하며 성장하는 커뮤니티 CORE에 대한 모든 것</h2>
+      <p class="scope">전국 · 온라인(Zoom) · 유자격 브론즈 빌더 이상 ABO</p>
+      <dl class="facts">
+        <div><dt>일정</dt><dd class="strong">2026-12-23(수) 20:00~21:00 (60분) · Zoom 온라인 라이브</dd></div>
+        <div><dt>대상</dt><dd>유자격 브론즈 빌더 이상 ABO (2026년 11월 마감 기준)</dd></div>
+        <div><dt>발표</dt><dd>한국암웨이 류정국 부장</dd></div>
+        <div><dt>아젠다</dt><dd>1. Why CORE? · 2. CORE 활용 사례 · 3. 운동과 함께하면 좋은 제품 · 4. CORE 프로모션(12월~) &amp; CORE 챌린지(1월)</dd></div>
+        <div><dt>안내</dt><dd>Zoom 앱 설치 후 5분 전 입장 권장 · 라이브 입장은 안내된 일정에 한하여 가능</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="[스페셜 온라인 교육] 운동하며 성장하는 커뮤니티 CORE에 대한 모든 것 크게 보기">
+        <img src="img/edu-core-live.jpg" alt="CORE 스페셜 온라인 교육 배너: 12/23(수) 20:00~21:00과 공지 안내" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="coreLive">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01320602&amp;noticeType=SHOPPING" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지 1320602 · 작성일 2026-12-21(월) · 조회권한 기본 · 확인 12-22 15:05</p>
+    </article>
+
+    <article class="card" data-id="spinningJan" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-22T09:00:00+09:00" data-end="2027-01-31">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 공지사항</span>
+      </div>
+      <h2 class="title">25센트 라이드 1월 ABC 스피닝 강사 교육 · 라이브 클래스 · 스튜디오 예약 안내</h2>
+      <p class="scope">분당 · A STATION 전주 · 모든 ABO</p>
+      <dl class="facts">
+        <div><dt>예약</dt><dd class="strong">2026-12-22(화) 09:00 ~ 마감 시까지 · FC 12/22 09:00 / Diamond 이상 12/23 09:00 / SP 이상 12/24 09:00 / 모든 ABO 12/25 09:00</dd></div>
+        <div><dt>강사 교육</dt><dd>분당: 금 18:30(입문)·19:30(초급) / 토 13:30(초급)·14:30(입문)·15:30(초급) · 전주: 토 13:30(초급)·14:30(입문) · 정원 4~7명</dd></div>
+        <div><dt>라이브 클래스</dt><dd>분당 1/15(금) 몽키(중급) · 1/29(금) 니엘&amp;카라(듀오) · 현장 참석</dd></div>
+        <div><dt>스튜디오</dt><dd>분당·전주 · 강사 없음 · 모든 ABO 조당 4회 제한 · 월~토 운영(시간표 원문 확인)</dd></div>
+        <div><dt>대상·신청</dt><dd>모든 ABO(강사 교육 조당 2회 제한) · 홈페이지 &gt; 비즈니스 &gt; 체험예약 &gt; 웰니스 체험예약</dd></div>
+        <div><dt>안내</dt><dd>본인 포함 총 3명까지 · 예약 후 사전 취소 없이 불참 시 30일간 예약 불가 · 운동복·운동화·수건 지참 · 신장 140cm 이상</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="25센트 라이드 1월 ABC 스피닝 강사 교육 · 라이브 클래스 · 스튜디오 예약 안내 크게 보기">
+        <img src="img/edu-spinning-jan.jpg" alt="25센트 라이드 1월 스피닝 강사 교육·라이브 클래스·스튜디오 예약 배너: 12/22(화) 예약 오픈" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="spinningJan">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01319602&amp;noticeType=SHOPPING" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지 1319602 · 작성일 2026-12-15(화) · 조회권한 ABO · 확인 12-22 15:05</p>
+    </article>
+
+    <article class="card" data-id="bundangJan" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-19T09:00:00+09:00" data-end="2027-01-29">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 공지사항(비즈니스)</span>
+      </div>
+      <h2 class="title">2027년 1월 분당 암웨이 브랜드 센터 라이브 체험 안내</h2>
+      <p class="scope">분당 브랜드 센터 · 온라인(Zoom) · 유자격 파운더스 플래티늄 이상</p>
+      <dl class="facts">
+        <div><dt>일정</dt><dd class="strong">2027-01-04(월) ~ 01-29(금) 평일 · 10:30 / 13:30 / 16:30(Q만)</dd></div>
+        <div><dt>예약</dt><dd>2026-12-19(토)~23(수) 자격별 오전 9시 — FC 12/19 · 유자격 다이아몬드 12/20 · 에메랄드 12/21 · 사파이어 12/22 · 파운더스 플래티늄 12/23</dd></div>
+        <div><dt>대상</dt><dd>유자격 파운더스 플래티늄 이상 · 월 횟수: FC위원·수석 다이아몬드 2회 / 다이아몬드·에메랄드·사파이어·파운더스 플래티늄 1회</dd></div>
+        <div><dt>장소</dt><dd>분당 암웨이 브랜드 센터 2층 및 온라인 Zoom (양방향)</dd></div>
+        <div><dt>프로그램</dt><dd>뉴트리라이트(N) · 아티스트리 스킨케어(A-S) · 아티스트리 메이크업(A-M) · 퀴진(Q) · 홈리빙(H) — 브랜드별 겨울·신년 주제</dd></div>
+        <div><dt>예약·문의</dt><dd>amway.co.kr &gt; 비즈니스 &gt; 체험예약 &gt; 브랜드체험예약 · 031-786-1199</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="2027년 1월 분당 암웨이 브랜드 센터 라이브 체험 안내 크게 보기">
+        <img src="img/edu-bundang-jan.jpg" alt="2027년 1월 분당 브랜드 센터 라이브 체험 안내 배너: 1/4(월)~1/29(금) 평일" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="bundangJan">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01318602&amp;noticeType=BUSINESS" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지 1318602 · 작성일 2026-12-11(금) · 조회권한 ABO · 확인 12-22 15:05</p>
+    </article>
+
+    <article class="card" data-id="academy2027" data-branch="본사" data-type="교육·세미나" data-quick="" data-start="" data-end="">
+      <div class="meta">
+        <span class="state state-green">진행 중</span>
+        <span class="src">본사 공지사항</span>
+      </div>
+      <h2 class="title">2027년 온라인 비즈니스 아카데미 운영 안내</h2>
+      <p class="scope">전국 · 온라인</p>
+      <dl class="facts">
+        <div><dt>안내</dt><dd class="strong">2027년 온라인 비즈니스 아카데미 새 프로그램 준비 중 — 세부 내용은 확정되는 대로 홈페이지 공지</dd></div>
+        <div><dt>2026년</dt><dd>한 해 동안 온라인 비즈니스 아카데미에 함께해 주신 ABO 리더 여러분께 감사 인사</dd></div>
+        <div><dt>게시</dt><dd>2026-12-21(월) · 번호 1321602 · 조회권한 ABO</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="2027년 온라인 비즈니스 아카데미 운영 안내 크게 보기">
+        <img src="img/edu-academy-2027.jpg" alt="2027년 온라인 비즈니스 아카데미 운영 안내 배너: 2026-12-21 게시" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="academy2027">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01321602&amp;noticeType=SHOPPING" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지 1321602 · 작성일 2026-12-21(월) · 조회권한 ABO · 확인 12-22 15:05</p>
+    </article>
+
+    <article class="card" data-id="aliveDec" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 공지사항</span>
+      </div>
+      <h2 class="title">A Live 12월 편성 안내</h2>
+      <p class="scope">전국 · 온라인</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd class="strong">2026-12-01(화) ~ 12-31(목) · 평일 편성 · 남은 일정 12/22~31</dd></div>
+        <div><dt>12/22~24</dt><dd>12/22 A Live 픽! 엘로케어 · 12/23 [Queen's Kitchen] 퀸으로 완성하는 연말 홈파티 · 12/24 비타민 케어 솔루션 프로모션</dd></div>
+        <div><dt>12/25~31</dt><dd>12/25 성탄절 · 12/28 지속가능한 혈당관리 습관 만들기 · 12/29 A Live 픽! 올데이 비타민 C · 12/30 겨울철 자외선 차단에 신경을 써야 하는 이유 · 12/31 [건강 TMI] 새해 결심 사용 설명서</dd></div>
+        <div><dt>안내</dt><dd>매일 새로운 주제로 만나는 온라인 콘텐츠 · 조회권한 ABO</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="A Live 12월 편성 안내 크게 보기">
+        <img src="img/edu-alive-dec.jpg" alt="A Live 12월 편성 안내 배너: 12/22~31 남은 편성" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="aliveDec">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314607&amp;noticeType=SHOPPING" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지 1314607 · 작성일 2026-12-01(화) · 조회권한 ABO · 확인 12-22 15:05</p>
+    </article>
+
+    <article class="card" data-id="bundangDec" data-branch="본사" data-type="교육·세미나" data-quick="urgent" data-start="2026-12-01T00:00:00+09:00" data-end="2026-12-31">
+      <div class="meta">
+        <span class="state state-red">마감 임박</span>
+        <span class="src">본사 공지사항(비즈니스)</span>
+      </div>
+      <h2 class="title">2026년 12월 분당 암웨이 브랜드 센터 라이브 체험 안내</h2>
+      <p class="scope">분당 브랜드 센터 · 온라인(Zoom) · 유자격 파운더스 플래티늄 이상</p>
+      <dl class="facts">
+        <div><dt>일정</dt><dd class="strong">2026-12-01 ~ 12-31 평일 · 남은 일정 12/23(수)·24(목)·28(월)·29(화)·30(수)·31(목) · 10:30 / 13:30 / 16:30(Q만, 24·31일 제외)</dd></div>
+        <div><dt>대상</dt><dd>유자격 파운더스 플래티늄 이상 · 월 횟수: FC위원·수석 다이아몬드 2회 / 다이아몬드·에메랄드·사파이어·파운더스 플래티늄 1회</dd></div>
+        <div><dt>장소</dt><dd>분당 암웨이 브랜드 센터 2층 및 온라인 Zoom (양방향)</dd></div>
+        <div><dt>예약</dt><dd>비즈니스 &gt; 체험예약 &gt; 브랜드체험예약 · 예약 오픈 11/19~23 (자격별) · 문의 031-786-1199</dd></div>
+        <div><dt>프로그램</dt><dd>뉴트리라이트(N) · 아티스트리 스킨케어(A-S) · 아티스트리 메이크업(A-M) · 퀴진(Q) · 홈리빙(H)</dd></div>
+      </dl>
+      <button type="button" class="poster" aria-label="2026년 12월 분당 암웨이 브랜드 센터 라이브 체험 안내 크게 보기">
+        <img src="img/edu-bundang-dec.jpg" alt="2026년 12월 분당 브랜드 센터 라이브 체험 안내 배너: 남은 일정 12/23~31" decoding="async">
+        <span class="hint">크게 보기</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-main" data-share="bundangDec">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.amway.co.kr/notifications/notice/detail?notificationCode=01307612&amp;noticeType=BUSINESS" target="_blank" rel="noopener">원문 보기</a>
+      </div>
+      <p class="foot">공지 1307612 · 작성일 2026-11-16(월) · 조회권한 ABO · 확인 12-22 15:05</p>
+    </article>
+
+  </div>
+
+  <div id="empty" class="empty" hidden>
+    <strong>조건에 맞는 공지가 없습니다</strong>
+    필터를 바꾸거나 초기화해 보세요.
+  </div>
+
+  <details class="status" id="statusPanel">
+    <summary>수집 현황 <span class="st-brief">본사 1곳 + 전국 매장 14곳(ABC 10 · A STATION 4) = 15곳 · 수집 중 4곳</span></summary>
+    <div class="st-body">
+      <div class="st-block">
+        <h3>본사 <span class="st-q">1곳 · 채널별</span></h3>
+        <p class="st-sub">수집 중</p>
+        <ul class="st-list">
+          <li><a href="https://www.amway.co.kr/notifications/collection" target="_blank" rel="noopener">공식 홈페이지 amway.co.kr</a><span class="st-q">공지·프로모션·신제품·일시품절/단종·비즈니스 세미나·교육·아카데미·라이브</span></li>
+          <li><a href="https://pf.kakao.com/_gUwyxl" target="_blank" rel="noopener">공식 카카오채널 한국암웨이</a><span class="st-q">공식채널 배지 · 친구 1,149,654 · 수집 중 3건 · 최신 2026-05-26 (12월 신규 없음)</span></li>
+          <li><a href="https://www.instagram.com/amwaykorea/" target="_blank" rel="noopener">공식 인스타 @amwaykorea</a><span class="st-q">수집 12편 · 인스타 탭</span></li>
+        </ul>
+        <p class="st-sub">미연동</p>
+        <ul class="st-list">
+          <li><a href="https://www.youtube.com/@amwaykorea" target="_blank" rel="noopener">유튜브 @amwaykorea</a><span class="st-q">미연동</span></li>
+          <li><a href="https://blog.naver.com/amwaykoreablog" target="_blank" rel="noopener">네이버 블로그 (amwaykoreablog)</a><span class="st-q">미연동</span></li>
+          <li><a href="https://acontent.amway.co.kr/" target="_blank" rel="noopener">A CONTENT (acontent.amway.co.kr)</a><span class="st-q">ABO 로그인 필요 · 미연동</span></li>
+        </ul>
+      </div>
+
+      <div class="st-block">
+        <h3>전국 매장 <span class="st-q">총 14곳 (ABC 10 + A STATION 4) · 본사 포함 15곳</span></h3>
+        <p class="st-sub">수집 중 <span class="st-q">4곳</span></p>
+        <ul class="st-list">
+          <li><a href="https://pf.kakao.com/_gSJgG" target="_blank" rel="noopener">강서ABC</a><span class="st-q">서울 · 4건 · 카톡 공식채널 배지 없음</span></li>
+          <li><a href="https://pf.kakao.com/_YxdxlUG" target="_blank" rel="noopener">건대 A STATION 스타시티</a><span class="st-q">서울 · 4건 · 카톡 공식채널 배지 없음</span></li>
+          <li><a href="https://pf.kakao.com/_Gxhsxnn" target="_blank" rel="noopener">부산ABC</a><span class="st-q">부산 · 1건 · 접수일 변경 반영 · 카톡 공식채널 배지 없음</span></li>
+          <li><a href="https://pf.kakao.com/_rmxdxbn" target="_blank" rel="noopener">대구ABC</a><span class="st-q">대구 · 4건 · 카톡 공식채널 배지</span></li>
+        </ul>
+        <p class="st-sub">채널 확인됨 <span class="st-q">6곳</span></p>
+        <ul class="st-list">
+          <li><a href="https://pf.kakao.com/_VxdMxanC" target="_blank" rel="noopener">광주ABC</a><span class="st-q">카톡 공식채널 배지 · 소식 없음 / 인스타 @amway_gwangju_abc</span></li>
+          <li><a href="https://www.instagram.com/amway_daejeon_abc/" target="_blank" rel="noopener">대전</a><span class="st-q"> 인스타 @amway_daejeon_abc · 12-22 소비자데이 1건 수록</span></li>
+          <li>창원 (A STATION)<span class="st-q"> 인스타 @a_station_changwon</span></li>
+          <li>청주<span class="st-q"> 인스타 @amway_cheongju_abc</span></li>
+          <li>제주<span class="st-q"> 인스타 @amway_jeju_abc</span></li>
+          <li>강릉<span class="st-q"> 인스타 @amway_gangneung_abc</span></li>
+        </ul>
+        <p class="st-sub">공개 채널 미확인 <span class="st-q">4곳</span></p>
+        <p class="st-note">분당 · 인천 · 울산 · 전주 — 공개된 방법으로 채널을 확인하지 못한 곳입니다(없음으로 단정하지 않음).</p>
+      </div>
+
+      <div class="st-block">
+        <h3>채널 배지 기준</h3>
+        <ul class="legend-list">
+          <li><b>공식채널 배지 있음</b>카카오 공식채널 배지: 본사 한국암웨이 · 대구ABC · 광주ABC</li>
+          <li><b>공식채널 배지 없음</b>강서 · 스타시티 · 부산 카톡 채널은 카카오 공식채널 배지가 없음 — 공식채널로 표기하지 않음</li>
+          <li><b>인스타 인증 배지 없음</b>대전 · 광주 · 강릉 · 제주 · 청주 · 창원 6곳 인스타는 지점 명칭과 일치하나 인증 배지 없음</li>
+        </ul>
+      </div>
+
+      <p class="st-foot">마지막 확인: 2026-12-22 15:05 KST · 본사 공지는 로그인 세션(탁준영 님)에서, 한국암웨이 공식 카카오채널(_gUwyxl)과 지역 매장 공지는 공개 카카오톡채널에서, 인스타는 @amwaykorea·대전 공개 프로필에서 수집. 이 화면의 공지 43건과 인스타 12편은 2026-12-22 15:05까지 확인된 내용입니다.</p>
+
+      <div class="st-block">
+        <h3>상태 6단계 · 표기 기준</h3>
+        <ul class="legend-list">
+          <li><b>예정</b>시작 전 (행사·출시·재입고·신청일 이전)</li>
+          <li><b>진행 중</b>진행 중이고 종료까지 10일 이상 남음</li>
+          <li><b>마감 임박</b>진행 중이고 종료까지 10일 이내</li>
+          <li><b>종료</b>종료일(endDate) 경과 — '지난 공지' 탭으로 자동 이동(기록 보존)</li>
+          <li><b>정정</b>정정 공지 — 변경 내용은 원문에서 확인</li>
+          <li><b>확인 필요</b>열람 제한 등 원문 확인이 필요한 공지</li>
+        </ul>
+        <ul class="legend-list" style="margin-top:10px">
+          <li><b>지점·채널 제한</b>제목 바로 아래 한 줄 표기 — 전국 / 스타시티 한정 / 강서ABC 한정 / 대구ABC 한정 / 부산ABC 한정 / 대전ABC 한정 / ABC ONLY · 현장 구매 / 온라인·배달 전용 등</li>
+          <li><b>소진 시 종료</b>수량 한정 표현은 '소진 시 종료'로 통일 — 품절 확인 없이 재고를 단정하지 않음</li>
+          <li><b>복사 문자 2톤</b>공유 준비 모달에서 '정보 안내용' / '친한 고객용' 전환 — 4~6줄, 첫 줄 혜택 → 날짜·지점 → 조건·소진 시 종료 → 원문 링크, PV/BV·내부 참고 제외</li>
+          <li><b>유형 필터</b>'카드·세미나'를 '교육·세미나'와 '카드'로 분리 — 교육·세미나: 비즈니스 세미나·온라인 교육·라이브 클래스·분당 브랜드 센터 라이브 체험·A Live 편성·PPT 교육·특강·건강체험강의 / 카드: 암웨이 현대카드 혜택·이벤트 · 정정 공지는 상단 '변경·정정' 필터로</li>
+        </ul>
+      </div>
+
+      <div class="st-block">
+        <h3>요약 필터 기준</h3>
+        <ul class="legend-list">
+          <li><b>오늘/임박</b>오늘 행사·접수, 이번 주(12/24까지) 일정, 12/31 이내 마감·단종·재입고 — 교육·세미나 일정 포함</li>
+          <li><b>변경·정정</b>정정 공지 (CORE 정정공지#3, 종가 김치 기간 연장, 부산ABC 테라리움 접수일 변경, 대구ABC 12월 신규 ABO 프로모션)</li>
+          <li><b>신제품/출시</b>신제품 출시 공지 (2026 어치브, 빈틈없는 장 솔루션 선물세트)</li>
+          <li><b>품절/단종</b>일시품절·재입고 예정·단종 예정</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <p class="foot" style="margin-top:14px;padding:0 2px">표시된 날짜·조건은 확인 시점 기준입니다. 변경·마감 여부는 각 공지의 원문에서 확인하세요.</p>
+
+  </section>
+
+  <section id="panelPast" class="panel" role="tabpanel" aria-labelledby="tabPast" hidden>
+    <p class="ig-head">마감·종료된 공지 <b id="pastCountText">0</b>건 · 오늘(2026-12-22 KST) 기준 <b>endDate</b>가 지난 공지가 <b>종료</b> 배지와 함께 자동으로 이 탭에 모입니다. 기록 보존용입니다.</p>
+    <div id="pastList" class="list" aria-label="지난 공지 목록"></div>
+    <div id="pastEmpty" class="empty" hidden>
+      <strong>현재 지난 공지가 없습니다</strong>
+      마감된 공지가 생기면 이 탭에 자동으로 모입니다.
+    </div>
+    <p class="foot" style="margin-top:14px;padding:0 2px">지난 공지에도 '크게 보기', '공유 준비', '원문 보기'가 그대로 남아 있습니다.</p>
+  </section>
+
+  <section id="panelInsta" class="panel" role="tabpanel" aria-labelledby="tabInsta" hidden>
+    <p class="ig-head">한국암웨이 공식 인스타그램 <b>@amwaykorea</b> 최신 12편(고정 1 + 최신 11) · 사진은 게시물 원본 그대로입니다. 전체 슬라이드·영상은 <b>인스타 원문 열기</b>로 이어집니다.</p>
+    <div id="igList" class="list ig-list">
+
+    <article class="card ig-card" data-id="ig01" data-ig="ig01" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="팔도 명가명품 정기품 (된장·고추장·간장·쌈장) 크게 보기">
+        <img src="img/ig_01.jpg" alt="한국암웨이 인스타그램 정기품 릴스 표지: 간장 선물 포장을 여는 모습" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-reel">릴스</span>
+        <span class="ig-date">2026-12-17</span>
+      </div>
+      <h2 class="title">팔도 명가명품 정기품 (된장·고추장·간장·쌈장)</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">3대를 이은 발효비법으로 빚은 전통 장 4종 소개 영상</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig01">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/reel/DhB9iMlKF40/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 DhB9iMlKF40 · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig02" data-ig="ig02" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="아티스트리 스킨 뉴트리션 오메가 드롭스 크게 보기">
+        <img src="img/ig_02.jpg" alt="한국암웨이 인스타그램 스킨 뉴트리션 오메가 드롭스 슬라이드 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-slide">슬라이드</span>
+        <span class="ig-date">2026-12-14</span>
+      </div>
+      <h2 class="title">아티스트리 스킨 뉴트리션 오메가 드롭스</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">식물성 오메가 3·6·7·9를 담은 라스트 세럼, 수분을 잠그는 보습 루틴</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig02">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/Dg6K3ULiCtm/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 Dg6K3ULiCtm · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig03" data-ig="ig03" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="까페드다몬 포션커피 홈카페 레시피 크게 보기">
+        <img src="img/ig_03.jpg" alt="한국암웨이 인스타그램 포션커피 레시피 슬라이드 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-slide">슬라이드</span>
+        <span class="ig-date">2026-12-10</span>
+      </div>
+      <h2 class="title">까페드다몬 포션커피 홈카페 레시피</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">포션커피로 만드는 아메리카노·카페라떼·아포가토 3종</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig03">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/Dgv0Pj9AMYp/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 Dgv0Pj9AMYp · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig04" data-ig="ig04" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="까페드다몬 포션커피 블랙 (릴스) 크게 보기">
+        <img src="img/ig_04.jpg" alt="한국암웨이 인스타그램 까페드다몬 포션커피 블랙 릴스 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-reel">릴스</span>
+        <span class="ig-date">2026-12-08</span>
+      </div>
+      <h2 class="title">까페드다몬 포션커피 블랙 (릴스)</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">4가지 원두를 블렌딩한 균형 잡힌 풍미, 간편한 듀얼 에스프레소 포션커피</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig04">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/reel/Dgq2LDTKwOj/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 Dgq2LDTKwOj · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig05" data-ig="ig05" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="까페드다몬 포션커피 블랙 소개 크게 보기">
+        <img src="img/ig_05.jpg" alt="한국암웨이 인스타그램 까페드다몬 포션커피 블랙 슬라이드 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-slide">슬라이드</span>
+        <span class="ig-date">2026-12-08</span>
+      </div>
+      <h2 class="title">까페드다몬 포션커피 블랙 소개</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">커피의 깊이는 그대로, 즐기는 방법은 간편하게 — 포션커피 블랙</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig05">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/Dgq1jKgkgD_/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 Dgq1jKgkgD_ · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig06" data-ig="ig06" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="g&amp;h 전문가 추천 바디케어 3종 크게 보기">
+        <img src="img/ig_06.jpg" alt="한국암웨이 인스타그램 g&amp;h 전문가 추천 바디케어 릴스 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-reel">릴스</span>
+        <span class="ig-date">2026-12-08</span>
+      </div>
+      <h2 class="title">g&amp;h 전문가 추천 바디케어 3종</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">프로텍트 바 솝(냄새 케어) · 너리쉬 아토 크림(고보습) · 너리쉬 풋 크림(각질 보습)</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig06">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/reel/DgqxSajKEKV/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 DgqxSajKEKV · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig07" data-ig="ig07" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="까페드다몬 포션커피 COMING SOON 크게 보기">
+        <img src="img/ig_07.jpg" alt="한국암웨이 인스타그램 까페드다몬 포션커피 COMING SOON 이미지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-photo">사진</span>
+        <span class="ig-date">2026-12-01</span>
+      </div>
+      <h2 class="title">까페드다몬 포션커피 COMING SOON</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">깊고 풍부한 에스프레소의 풍미 — 까페드다몬 새로운 커피 경험 예고</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig07">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/DgYpFo6gflA/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 DgYpFo6gflA · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig08" data-ig="ig08" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="뉴트리라이트 이뮤니티 에키네시아 크게 보기">
+        <img src="img/ig_08.jpg" alt="한국암웨이 인스타그램 뉴트리라이트 이뮤니티 에키네시아 릴스 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-reel">릴스</span>
+        <span class="ig-date">2026-11-25</span>
+      </div>
+      <h2 class="title">뉴트리라이트 이뮤니티 에키네시아</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">에키네시아추출물과 8중 토탈 디펜스 포뮬러, 하루 한 포 면역기능 상비템</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig08">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/reel/DgJ73F5K738/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 DgJ73F5K738 · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig09" data-ig="ig09" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="크리스마스 D-30 티저 크게 보기">
+        <img src="img/ig_09.jpg" alt="한국암웨이 인스타그램 크리스마스 D-30 티저 이미지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-photo">사진</span>
+        <span class="ig-date">2026-11-25</span>
+      </div>
+      <h2 class="title">크리스마스 D-30 티저</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">크리스마스를 위한 특별한 선물이 곧 찾아옵니다</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig09">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/DgJMUgDCM19/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 DgJMUgDCM19 · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig10" data-ig="ig10" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="g&amp;h 내 바디 피부 타입별 보습 케어 크게 보기">
+        <img src="img/ig_10.jpg" alt="한국암웨이 인스타그램 g&amp;h 피부 타입별 보습 케어 슬라이드 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-slide">슬라이드</span>
+        <span class="ig-date">2026-11-20</span>
+      </div>
+      <h2 class="title">g&amp;h 내 바디 피부 타입별 보습 케어</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">건성·극건성·민감 피부 타입별 보습 케어 안내</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig10">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/Df8aF6MiTfM/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 Df8aF6MiTfM · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig11" data-ig="ig11" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="아티스트리 랩스 프로 레티놀 개봉 방법 크게 보기">
+        <img src="img/ig_11.jpg" alt="한국암웨이 인스타그램 랩스 프로 레티놀 릴스 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-reel">릴스</span>
+        <span class="ig-date">2026-11-13</span>
+      </div>
+      <h2 class="title">아티스트리 랩스 프로 레티놀 개봉 방법</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">개봉 전까지 밀봉 상태를 유지하는 랩스 프로 레티놀, 올바른 개봉 방법</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig11">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/reel/DfqeySpKwG6/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">게시물 DfqeySpKwG6 · 수집 12-22 11:45</p>
+    </article>
+
+    <article class="card ig-card" data-id="ig12" data-ig="ig12" data-ig-only="1">
+      <button type="button" class="poster ig-poster" aria-label="뉴트리라이트 비긴 — 데일리 장 건강 스타터 (고정) 크게 보기">
+        <img src="img/ig_12.jpg" alt="한국암웨이 인스타그램 뉴트리라이트 비긴 고정 게시물 슬라이드 표지" decoding="async">
+      </button>
+      <div class="meta ig-meta">
+        <span class="state kind-slide">슬라이드</span>
+        <span class="state state-pin">고정</span>
+        <span class="ig-date">2026-08-18</span>
+      </div>
+      <h2 class="title">뉴트리라이트 비긴 — 데일리 장 건강 스타터 (고정)</h2>
+      <p class="scope">온라인 · 공식 인스타그램 @amwaykorea</p>
+      <p class="ig-sum">유익균이 자랄 장 환경을 위한 뉴트리라이트 데일리 장 건강 스타터</p>
+      <button type="button" class="btn btn-primary btn-main" data-share="ig12">공유 준비</button>
+      <div class="actions-row single">
+        <a class="btn btn-ghost" href="https://www.instagram.com/p/DcKYgQBjn-K/" target="_blank" rel="noopener">인스타 원문 열기</a>
+      </div>
+      <p class="foot">고정 게시물 DcKYgQBjn-K · 수집 12-22 11:45</p>
+    </article>
+
+    </div>
+    <p class="foot" style="margin-top:14px;padding:0 2px">수집 2026-12-22 11:47 KST · 날짜는 게시 시각 기준(한국 시간) · 원본 사진은 '공유 준비'에서 고객용 이미지와 2톤 문자로 확인할 수 있습니다.</p>
+  </section>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="shareModal" class="share-wrap" hidden>
+  <div class="share-bar">
+    <button type="button" id="shareClose" class="modal-close">닫기</button>
+    <span id="shareBarTitle" class="share-bar-title">공유 준비</span>
+    <a id="shareOrigLink" class="share-orig" href="#" target="_blank" rel="noopener">원문</a>
+  </div>
+  <div class="share-body" id="shareBody">
+    <section class="share-part" aria-label="고객용 이미지 미리보기">
+      <p class="share-step" id="shareImgCap"><span>1단계 · 고객용 이미지 미리보기</span><small>내부 참고 메모 없음</small></p>
+      <img id="shareImg" class="share-img" src="" alt="">
+      <p class="share-hint">아래 <b>이미지 저장</b> 버튼을 눌러 공유·저장 창에서 저장하세요. 이미지를 길게 눌러 저장할 수도 있습니다.</p>
+    </section>
+    <section class="share-part" aria-label="고객용 문자 미리보기">
+      <p class="share-step"><span>2단계 · 고객용 문자 미리보기</span><small id="shareCount"></small></p>
+      <div class="tone-toggle" role="group" aria-label="문자 톤 선택">
+        <button type="button" class="tone-btn is-on" data-tone="info" aria-pressed="true">정보 안내용</button>
+        <button type="button" class="tone-btn" data-tone="close" aria-pressed="false">친한 고객용</button>
+      </div>
+      <div id="shareMsg" class="share-msg" aria-live="polite"></div>
+    </section>
+    <div class="share-actions">
+      <button type="button" id="shareSave" class="btn btn-primary">이미지 저장</button>
+      <button type="button" id="shareCopy" class="btn btn-ghost">문자 복사</button>
+    </div>
+
+    <p class="share-note">고객에게 보낼 이미지와 문자만 담았습니다. 화면 아래 '정보 안내용 / 친한 고객용'을 바꾸면 미리보기와 복사 문구가 바로 바뀝니다.</p>
+  </div>
+</div>
+
+<div id="imgModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+  <div class="modal-bar">
+    <button type="button" id="imgClose" class="modal-close">닫기</button>
+    <span id="imgModalTitle" class="modal-title"></span>
+    <button type="button" id="imgSave" class="save-btn">저장 / 공유</button>
+  </div>
+  <div class="modal-body" id="modalBody">
+    <img id="imgBig" class="modal-img" src="" alt="">
+    <p class="modal-hint">위 <b>저장 / 공유</b> 버튼을 눌러 공유·저장 창에서 저장하세요. 이미지를 길게 눌러 저장할 수도 있습니다.<br><a id="imgDownload" href="#" download>이미지 파일 내려받기</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SHARE = {"derma": {"img": "img/kondae-derma.jpg", "file": "암웨이_건대_더마아키텍트데이.jpg", "title": "더마 아키텍트 데이", "url": "https://pf.kakao.com/_YxdxlUG/115553241", "alt": "건대 A STATION 스타시티 더마 아키텍트 데이 공식 포스터", "info": "[스타시티] 더마 아키텍트 데이 오늘 12:00~16:00\n오늘(12/22) 12:00~16:00 · 건대 A STATION 스타시티\n소비자 대상 제품 체험과 선물 안내\n원문: https://pf.kakao.com/_YxdxlUG/115553241", "close": "오늘 12시부터 4시까지 스타시티에서 더마 아키텍트 데이가 열려요.\n12/22(화) 12:00~16:00 · 건대 A STATION 스타시티\n소비자 대상 제품 체험과 선물 안내가 있어요. 시간 되시면 한번 들러보세요.\n원문: https://pf.kakao.com/_YxdxlUG/115553241"}, "terrarium": {"img": "img/busan-terrarium.jpg", "file": "암웨이_부산_테라리움.jpg", "title": "건강체험강의 나만의 정원 테라리움 (접수일 변경)", "url": "https://pf.kakao.com/_Gxhsxnn/115691484", "alt": "부산ABC 건강체험강의 나만의 정원 테라리움 공식 포스터", "info": "[부산ABC · 접수일 변경] 건강체험강의 나만의 정원 테라리움\n접수 12/23(수) 10:00~ · 행사 1/5(화) 11:00 · 부산ABC 2층 비즈룸5\nABN 전산 장애로 접수일이 12/22에서 12/23(수) 10:00~로 변경됐어요. 1인 2명까지 현장·전화 접수, 선착순.\n강의 2일 전까지 취소 가능 · 예약 후 노쇼 시 2개월간 교육 프로그램 예약 불가\n원문: https://pf.kakao.com/_Gxhsxnn/115691484", "close": "부산ABC 테라리움 건강체험강의 접수일이 12/23(수)로 바뀌었어요.\n접수 12/23(수) 10:00~ · 행사 1/5(화) 11:00 · 부산ABC 2층 비즈룸5\nABN 전산 장애 때문에 하루 늦춰졌고, 1인 2명까지 현장·전화 접수예요. 선착순이니 놓치지 마세요.\n강의 2일 전까지 취소 가능하고, 예약 후 노쇼하면 2개월간 교육 프로그램 예약이 안 돼요.\n원문: https://pf.kakao.com/_Gxhsxnn/115691484"}, "gangseoDay": {"img": "img/gangseo-day.jpg", "file": "암웨이_강서_크리스마스소비자데이.jpg", "title": "크리스마스 오픈 소비자데이", "url": "https://pf.kakao.com/_gSJgG/115506048", "alt": "강서ABC 크리스마스 오픈 소비자데이 공식 포스터", "info": "[강서ABC] 크리스마스 오픈 소비자데이\n12/24(목) 10:30~14:00 · 강서ABC\n신규 ABO 환영 · 브랜드 체험·상담 · 만들기·홈카페 체험 등\n원문: https://pf.kakao.com/_gSJgG/115506048", "close": "크리스마스 이브, 강서ABC에서 오픈 소비자데이가 열려요.\n12/24(목) 10:30~14:00 · 강서ABC\n신규 ABO도 환영하고 브랜드 체험·상담, 만들기·홈카페 체험도 즐길 수 있어요.\n원문: https://pf.kakao.com/_gSJgG/115506048"}, "kondaeXmas": {"img": "img/kondae-xmas.jpg", "file": "암웨이_건대_크리스마스현장구매.jpg", "title": "크리스마스 현장구매 이벤트", "url": "https://pf.kakao.com/_YxdxlUG/115677101", "alt": "건대 A STATION 스타시티 크리스마스 구매 이벤트 공식 포스터", "info": "[스타시티] 크리스마스 현장구매 이벤트 — 15만 원 이상 구매 시 트루콜라겐 미니 7포 증정\n12/24(목) 10:00부터 · 건대 A STATION 스타시티\n15만 원 이상 현장 구매 시 트루콜라겐 미니 7포 1개 증정 · 소진 시 종료\n원문: https://pf.kakao.com/_YxdxlUG/115677101", "close": "12/24 스타시티에서 15만 원 이상 현장 구매하면 트루콜라겐 미니 7포를 드려요.\n12/24(목) 10:00부터 · 건대 A STATION 스타시티\n현장 구매 기준이고, 15만 원 이상 사면 미니 7포를 바로 받을 수 있어요. 수량은 소진 시 종료예요.\n원문: https://pf.kakao.com/_YxdxlUG/115677101"}, "microbiome": {"img": "img/microbiome.jpg", "file": "암웨이_마이크로바이옴34번_ABC_ONLY프로모션.jpg", "title": "마이크로바이옴 3&4번 ABC ONLY 프로모션", "url": "https://pf.kakao.com/_gSJgG/115690697", "alt": "마이크로바이옴 3&4번 ABC ONLY 프로모션 배너: 12/24(목) 10:00~ 소진 시 종료와 공식 포스터", "info": "[강서ABC] 마이크로바이옴 3·4번 2+1 프로모션 — 각 2개 구매 시 1개 증정\n12/24(목) 10:00~ · 강서ABC, 건대 A STATION 스타시티\n마이크로바이옴 3(345268)·4(345269) 각 2개 구매 시 1개 증정 · ABC·A STATION 현장 구매만\n10:00 이후 장바구니에 담아야 적용 · 소진 시 종료(지점별 종료 시점 상이)\n원문: https://pf.kakao.com/_gSJgG/115690697", "close": "12/24 10시부터 마이크로바이옴 3번·4번을 2개 사면 1개 더 드리는 2+1 프로모션이 열려요.\n12/24(목) 10:00~ · 강서ABC, 건대 A STATION 스타시티\n3번(345268)과 4번(345269)을 각 2개씩 사면 1개를 더 주고, ABC·A STATION 현장 구매만 돼요. 수량은 소진 시 종료예요.\n10시 이후에 장바구니에 담아야 적용되니 시간 확인해 주세요.\n원문: https://pf.kakao.com/_gSJgG/115690697"}, "daeguTour": {"img": "img/daegu-tour.jpg", "file": "암웨이_대구ABC_12월오픈투어_1229.jpg", "title": "12월 대구ABC 오픈투어 안내", "url": "https://pf.kakao.com/_rmxdxbn/115679772", "alt": "12월 대구ABC 오픈투어 안내 배너: 12/29(화) 14:00~15:00과 공식 포스터", "info": "[대구ABC] 12월 오픈투어 — 암웨이 역사·회사 소개와 부스 체험\n12/29(화) 14:00~15:00 · 대구ABC 2층 비즈룸 1번 ROOM\n신규 또는 소비자(비회원 포함) 10명 선착순 · 뉴트리라이트·아티스트리 부스 체험, 25센트 라이드, 리플렉서 1699 체험\n접수: 1층 인포메이션 방문 또는 전화 053-655-2383 · 인원 미달 시 취소될 수 있음\n원문: https://pf.kakao.com/_rmxdxbn/115679772", "close": "대구ABC에서 암웨이 역사·회사 소개와 부스 체험을 함께하는 오픈투어를 열어요.\n12/29(화) 14:00~15:00 · 대구ABC 2층 비즈룸 1번 ROOM\n신규 가입자나 소비자(비회원 포함)라면 누구나 신청할 수 있고, 10명 선착순이에요.\n부스 체험과 25센트 라이드, 리플렉서 1699 체험도 있고 접수는 1층 인포메이션 또는 전화(053-655-2383)로 하면 돼요.\n원문: https://pf.kakao.com/_rmxdxbn/115679772"}, "daeguSale": {"img": "img/daegu-sale.jpg", "file": "암웨이_대구ABC_단독구매이벤트.jpg", "title": "대구ABC 단독 구매이벤트", "url": "https://pf.kakao.com/_rmxdxbn/115591120", "alt": "대구ABC 단독 구매이벤트 배너: 12/17(목)~ 소진 시 종료와 공식 포스터", "info": "[대구ABC] 단독 구매이벤트 — 10만 원 이상 시 바디워시 미니, 15만 원 이상 시 스크래치 경품권\n12/17(목)~소진 시 종료 · 대구ABC (온라인 픽업예약 9시~, 현장구매 10시~)\n10만 원 이상 구매 시 g&h 너리쉬 바디워시 미니(50ml) 1개 증정 · 15만 원 이상 시 스크래치 즉석경품권 증정(인당 최대 2장)\nABC 현장구매·ABC 픽업예약·장스오 ABC 픽업 주문만 가능 · 기간 내 픽업 수령 완료 건만 참여\n원문: https://pf.kakao.com/_rmxdxbn/115591120", "close": "대구ABC에서 10만 원 이상 사면 g&h 바디워시 미니를, 15만 원 이상 사면 스크래치 경품권을 드려요.\n12/17(목)~소진 시 종료 · 대구ABC (픽업예약 9시~, 현장구매 10시~)\n10만 원 이상은 바디워시 미니 1개, 15만 원 이상은 즉석경품권 최대 2장이고 두 혜택은 같이 받을 수 있어요.\n대구ABC 현장구매나 픽업예약·장스오 픽업 주문만 되고, 1등은 아티스트리 롱제비티 리치 크림 50g이에요.\n원문: https://pf.kakao.com/_rmxdxbn/115591120"}, "daeguAbo": {"img": "img/daegu-abo.jpg", "file": "암웨이_대구ABC_12월신규ABO프로모션_정정.jpg", "title": "[정정] 12월 신규 ABO 프로모션", "url": "https://pf.kakao.com/_rmxdxbn/115426378", "alt": "[정정] 12월 신규 ABO 프로모션 배너: 12/1(화)~12/31(목)과 공식 포스터", "info": "[대구ABC · 정정] 12월 신규 ABO 프로모션 — 10만 원 이상 구매 시 크림 미니 증정 + 추첨\n12/1~12/31 · 대구ABC (평일 10:00~19:00, 토 10:00~18:00, 픽업예약 주문 10:00~23:50)\n대상: 2026년 9~12월 신규 가입 ABO 전체 · ABC에서 10만 원 이상 구매 시 아티스트리 프로틴 아키텍처 크림 미니(15g) 1개 증정\n참여 신규 ABO 중 추첨으로 뉴트리라이트 칼맥 디 미니(20정) 2개 추가 증정 · 지점별 소진 시 종료 가능\n원문: https://pf.kakao.com/_rmxdxbn/115426378", "close": "대구ABC에서 12월 신규 가입자라면 10만 원 이상 구매하고 아티스트리 크림 미니도 챙겨가세요.\n12/1~12/31 · 대구ABC\n2026년 9~12월 신규 가입 ABO 전체가 대상이고, 10만 원 이상 구매하면 프로틴 아키텍처 크림 미니(15g)를 1개 드려요.\n거기에 뉴트리라이트 칼맥 디 미니 2개 추첨도 있어요. 지점별 소진 시 종료될 수 있고, 결제 후 7일 안에 픽업하면 돼요.\n원문: https://pf.kakao.com/_rmxdxbn/115426378"}, "daeguPpt": {"img": "img/daegu-ppt.jpg", "file": "암웨이_대구ABC_왕초보PPT교육_12월.jpg", "title": "12월 대구ABC 왕초보 PPT 교육", "url": "https://pf.kakao.com/_rmxdxbn/115295372", "alt": "12월 대구ABC 왕초보 PPT 교육 배너: 12/7~12/28 매주 월요일 14:00~16:30과 공지 포스터", "info": "[대구ABC] 12월 왕초보 PPT 교육 — 4주 완성 과정\n12/7(월)~12/28(월) 매주 월요일 14:00~16:30 · 암웨이 대구점 2층 브랜드체험룸(비전센터2)\n대상: 암웨이 비즈니스를 진행하는 리더·초기 ABO 선착순 12명 (접수 11/30 마감)\n준비물: 노트북, 마우스, 충전기 · 4주 모두 참석 필수\n원문: https://pf.kakao.com/_rmxdxbn/115295372", "close": "PPT가 처음이어도 괜찮아요. 대구ABC에서 12월 왕초보 PPT 교육을 4주 동안 진행해요.\n12/7(월)~12/28(월) 매주 월요일 14:00~16:30 · 암웨이 대구점 2층 브랜드체험룸(비전센터2)\n리더나 초기 ABO를 위한 선착순 12명 과정이고, 텍스트·도형부터 애니메이션까지 차근차근 배워요.\n노트북·마우스·충전기만 챙겨오시면 되고 4주 모두 참석해야 해요.\n원문: https://pf.kakao.com/_rmxdxbn/115295372"}, "hqQuickPV": {"img": "img/quickpv.jpg", "file": "암웨이_퀵계좌이체_추가10%PV_연장.jpg", "title": "퀵계좌이체 결제 시 추가 10% PV 지급 프로모션 (연장)", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00491302&noticeType=PROMOTION", "alt": "퀵계좌이체 결제 시 추가 10% PV 지급 프로모션 배너: ~2027-08-31(화) 23:50과 공식 이미지", "info": "[본사] 퀵계좌이체 결제 시 10% 추가 적립 프로모션 (2027-08-31까지 연장)\n2026-09-01~2027-08-31(화) 23:50 · 전국 온라인·ABC\n퀵계좌이체로 결제하면 구매 금액의 10%를 추가로 적립해 드려요 · 전 제품\namway.co.kr·Amway 앱 일반주문, 온라인 픽업예약, 온라인 팩스, 선물하기, ABC 현장주문 (ARS 주문 제외)\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00491302&noticeType=PROMOTION", "close": "퀵계좌이체로 결제하시면 구매 금액의 10%를 추가로 적립해 드려요. 2027년 8월까지 연장됐어요.\n2026-09-01~2027-08-31(화) 23:50 · 전국\n전 제품이 대상이고, amway.co.kr이나 Amway 앱 주문, 온라인 픽업예약, 선물하기, ABC 현장주문에서 받을 수 있어요.\nARS 주문은 제외예요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00491302&noticeType=PROMOTION"}, "gangseoAtr": {"img": "img/gangseo-atr-event.jpg", "file": "암웨이_강서_아티스트리측정_메이크업쿠폰.jpg", "title": "아티스트리 피부·두피 측정 이벤트 (메이크업 쿠폰)", "url": "https://pf.kakao.com/_gSJgG/115469762", "alt": "강서ABC 아티스트리 피부/두피 측정 고객 이벤트 배너: 12/7(월)~2027-01-09(토)와 공식 포스터", "info": "[강서ABC] 아티스트리 피부·두피 측정 이벤트 — 포인트 메이크업 쿠폰 증정\n12/7(월)~2027-01-09(토) · 강서ABC\n신규 ABO(PF27, 2026년 9월) 또는 소비자가 두피·피부 측정을 받으면 포인트(Eye) 메이크업 쿠폰 증정\n사전 예약 후 방문 시 포인트 메이크업 + 인조 속눈썹 부착 · 베이스·브로우·립 완성 후 참석(30분 소요) · 쿠폰 지급 당일 사용 불가, 양도 불가\n원문: https://pf.kakao.com/_gSJgG/115469762", "close": "강서ABC에서 피부·두피 측정받고 포인트 메이크업 쿠폰 받아가세요.\n12/7(월)~2027-01-09(토) · 강서ABC\n신규 ABO나 소비자가 두피·피부 측정을 받으면 사전 예약 후 포인트 메이크업과 인조 속눈썹 부착을 해 드려요.\n베이스·브로우·립은 마치고 오셔야 하고 약 30분 걸리고, 쿠폰은 받은 당일에 쓸 수 없어요.\n원문: https://pf.kakao.com/_gSJgG/115469762"}, "kondaeSapporo3": {"img": "img/kondae-sapporo3.jpg", "file": "암웨이_스타시티only_GO_SAPPORO_3.jpg", "title": "GO! SAPPORO 프로모션 #3 (Top 27)", "url": "https://pf.kakao.com/_YxdxlUG/115421131", "alt": "스타시티 only GO! SAPPORO 프로모션 #3 배너: 12/1(화)~12/31(목)과 공식 포스터", "info": "[스타시티] GO! SAPPORO 프로모션 #3 — 구매 건수 Top 27 선물\n12/1(화)~12/31(목) · 건대 A STATION 스타시티\n프로모션 #1에 참여한 신규 ABO 중 스타시티점 구매 건수 Top 27에게 선물\n1등 에너지 팩 · 2등 프로바이오틱스(90포) · 3등 엔자임바이옴(90포) · 4~27등 등수별 1개 · 발표 2027-01-11 14:00 이후\n원문: https://pf.kakao.com/_YxdxlUG/115421131", "close": "스타시티에서 가장 많이 구매하신 신규 ABO 27분께 선물을 드려요.\n12/1(화)~12/31(목) · 건대 A STATION 스타시티\nGO! SAPPORO 프로모션 #1에 참여한 신규 ABO 중 구매 건수 상위 27명이 대상이고, 1등은 에너지 팩이에요.\n당첨자는 2027년 1월 11일 오후 2시 이후에 발표돼요.\n원문: https://pf.kakao.com/_YxdxlUG/115421131"}, "kondaeTrend": {"img": "img/kondae-trend2027.jpg", "file": "암웨이_스타시티_2027트렌드코리아_특강.jpg", "title": "[2027년 트렌드 코리아] 특강", "url": "https://pf.kakao.com/_YxdxlUG/115654669", "alt": "[2027년 트렌드 코리아] 특강 배너: 2027-01-08(금) 14:00과 공식 포스터", "info": "[스타시티] [2027년 트렌드 코리아] 특강 — 한국암웨이 교육부 합희연 강사\n2027-01-08(금) 14:00 · A STATION 스타시티점 쿠킹스튜디오\n신청: 2026-12-28(월) 10:00~ 선착순 · QR코드 예약 · 대상: 모든 ABO\n시작 10분 이후에는 입장할 수 없어요\n원문: https://pf.kakao.com/_YxdxlUG/115654669", "close": "2027년 트렌드를 미리 들어보실 수 있는 특강이 스타시티에서 열려요.\n2027-01-08(금) 14:00 · A STATION 스타시티점 쿠킹스튜디오\n한국암웨이 교육부 합희연 강사님이 오시고, ABO라면 누구나 신청할 수 있어요.\n신청은 12/28(월) 오전 10시부터 QR코드로 선착순이에요. 시작 10분이 지나면 입장할 수 없어요.\n원문: https://pf.kakao.com/_YxdxlUG/115654669"}, "daejeonDay": {"img": "img/daejeon-consumer-day.jpg", "file": "인스타_amway_daejeon_abc_오픈소비자데이_20261209.jpg", "title": "대전ABC 오픈 소비자데이", "url": "https://www.instagram.com/amway_daejeon_abc/p/DgwAhaGhc-L/", "alt": "대전ABC 오픈 소비자데이 인스타그램 포스터: 12월 22일 오후 2시~4시", "info": "[대전ABC] 오픈 소비자데이 오늘 14:00~16:00 — 체험 4개 완료 시 웰컴키트\n12/22(화) 14:00~16:00 · 대전ABC 교육장 C룸 및 브랜드부스\n대상: 소비자(미가입) 및 2026년 3월 이후 가입 ABO · 아티스트리 두피 측정, 더마아키텍트, 인바디, 리플렉서 1699·L400 체험\n스탬프 4개 완료 시 웰컴키트(g&h 미니 4종 세트) · 당일 10:00~ 5만 원 이상 구매 시 g&h 바디워시 미니 증정(소진 시 종료)\n원문: https://www.instagram.com/amway_daejeon_abc/p/DgwAhaGhc-L/", "close": "오늘 오후 대전ABC에서 오픈 소비자데이가 열려요. 체험 다 하고 스탬프 받으면 웰컴키트도 드려요.\n12/22(화) 14:00~16:00 · 대전ABC 교육장 C룸 및 브랜드부스\n소비자와 2026년 3월 이후 가입하신 ABO가 함께 올 수 있고, 두피·피부 측정이랑 인바디, 리플렉서 체험도 할 수 있어요.\n스탬프 4개를 다 채우면 g&h 미니 4종 세트를 드리고, 당일 5만 원 이상 사면 바디워시 미니도 드려요(소진 시 종료).\n원문: https://www.instagram.com/amway_daejeon_abc/p/DgwAhaGhc-L/"}, "hwanseung": {"img": "img/hwanseung-banner.jpg", "file": "암웨이_환승에어필터패키지_마감1231.jpg", "title": "환승에어 필터 패키지 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496301&noticeType=PROMOTION", "alt": "환승에어 필터 패키지 프로모션 배너: 마감 12/31(목) 23:50과 공식 포스터", "info": "[본사] 환승에어 필터 패키지 프로모션 — 12/31(목) 23:50 마감\n11/2(월) 09:00~12/31(목) 23:50 · 전국\n엣모스피어 334,000원 · 엣모스피어 스카이 349,000원 · 엣모스피어 블루 220,000원\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496301&noticeType=PROMOTION", "close": "공기청정기 필터 갈아야 할 때인데, 환승에어 필터 패키지 프로모션이 12/31에 끝나요.\n11/2(월) 09:00~12/31(목) 23:50 · 전국\n엣모스피어 334,000원, 엣모스피어 스카이 349,000원, 엣모스피어 블루 220,000원이에요.\n연말 전에 주문하시면 돼요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496301&noticeType=PROMOTION"}, "core": {"img": "img/core.jpg", "file": "암웨이_CORE프로모션_정정공지3.jpg", "title": "[정정공지#3] CORE 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00501302&noticeType=PROMOTION", "alt": "[정정공지#3] CORE 프로모션 배너: 12/15 09:00~ 소진 시 종료와 공식 배너", "info": "[본사 · 정정공지 3차] CORE 프로모션\n12/15(화) 09:00~ · 전국\n정정공지 3차로 변경 내용은 원문에서 확인해 주세요 · 소진 시 종료\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00501302&noticeType=PROMOTION", "close": "CORE 프로모션 정정공지 3차가 나왔어요. 조건이 바뀌었으니 확인해 주세요.\n12/15(화) 09:00~ · 전국\n변경 내용은 원문에서 확인해야 하고, 수량은 소진 시 종료예요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00501302&noticeType=PROMOTION"}, "gangseoParking": {"img": "img/gangseo-parking.jpg", "file": "암웨이_강서_추가무료주차.jpg", "title": "강서ABC 추가 무료주차 지원 안내", "url": "https://pf.kakao.com/_gSJgG/115505926", "alt": "강서ABC 추가 무료주차 지원 안내 공식 이미지", "info": "[강서ABC] 추가 무료주차 지원 안내 — 기본 3시간 + 추가 2시간(12월 한정)\n12월 한정 · 강서ABC\n기본 하루 3시간 · 수·목 14:00~17:00 당일 1만 원 이상 구매 후 출차 시 영수증 제시하면 1시간 추가\n12월 한정으로 2시간 추가(신규 ABO 또는 소비자 동반 방문의 부스 측정·교육장 이용 조건, 원문 확인)\n원문: https://pf.kakao.com/_gSJgG/115505926", "close": "강서ABC 오실 때 주차 걱정 덜으셔도 돼요. 이번 달에는 무료주차가 더 늘어나요.\n12월 한정 · 강서ABC\n기본 3시간에, 수·목 오후 2시~5시 사이에 당일 1만 원 이상 구매하고 영수증 보여주시면 1시간이 더 붙어요.\n12월에는 2시간 추가 혜택도 있는데 조건은 원문에서 확인해 주세요.\n원문: https://pf.kakao.com/_gSJgG/115505926"}, "achieve": {"img": "img/achieve.jpg", "file": "암웨이_2026어치브출시.jpg", "title": "2026 어치브 출시", "url": "https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00354102&noticeType=NEW_PRODUCT", "alt": "2026 어치브 출시 배너: 출시 12/24(목) 09:00과 공식 배너", "info": "[본사] 2026 어치브 출시 — 12/24(목) 09:00\n12/24(목) 09:00 · 전국\n한국암웨이 연간 레코그니션북 '2026 ACHIEVE' · PF26 뉴 다이아몬드 이상 리더 인터뷰 수록 · 5,000원\n원문: https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00354102&noticeType=NEW_PRODUCT", "close": "2026 어치브가 12/24 오전 9시에 나와요. PF26 뉴 다이아몬드 이상 리더 인터뷰가 담긴 연간 레코그니션북이에요.\n12/24(목) 09:00 · 전국\n가격은 5,000원이에요.\n원문: https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00354102&noticeType=NEW_PRODUCT"}, "gut": {"img": "img/gut.jpg", "file": "암웨이_빈틈없는장솔루션선물세트.jpg", "title": "빈틈없는 장 솔루션 선물세트 출시", "url": "https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00355101&noticeType=NEW_PRODUCT", "alt": "빈틈없는 장 솔루션 선물세트 출시 배너: 출시 2027-01-05(화) 09:00과 공식 배너", "info": "[본사] 빈틈없는 장 솔루션 선물세트 출시 — 2027-01-05(화) 09:00\n2027-01-05(화) 09:00 · 전국\n구성: 비긴(데일리 장 건강 스타터) + 프로바이오틱스 · 116,000원\n원문: https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00355101&noticeType=NEW_PRODUCT", "close": "새해 선물 고민되시면, 빈틈없는 장 솔루션 선물세트가 1/5에 출시돼요.\n2027-01-05(화) 09:00 · 전국\n비긴(데일리 장 건강 스타터)과 프로바이오틱스로 구성돼 있고 가격은 116,000원이에요.\n원문: https://www.amway.co.kr/notifications/new-product/detail?notificationCode=00355101&noticeType=NEW_PRODUCT"}, "corechallenge": {"img": "img/corechallenge.jpg", "file": "암웨이_CORE챌린지.jpg", "title": "CORE 챌린지", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01315601&noticeType=SHOPPING", "alt": "CORE 챌린지 배너: 팀 구성 ~1/4(월) 23:50과 공식 배너", "info": "[본사] CORE 챌린지 — 팀 5인 이상, 31일 인증률 80% 이상이면 성공\n팀 구성 12/15~2027-01-04(월) 23:50 · 미션 2027-01-05~02-04(31일간) · 전국\n팀 5인 이상(ABO·Member·등록 소비자) · 31일간 팀 인증률 80% 이상이면 성공\n보상: 프로틴 아키텍처 크림 미니 1개(전원) · CORE 프로모션 제품 구매 시 CORE 리미티드 스포츠타월 추가\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01315601&noticeType=SHOPPING", "close": "CORE 챌린지 같이 하실 팀원 모집해 보세요. 31일 인증률 80%만 넘기면 성공이에요.\n팀 구성 12/15~2027-01-04(월) 23:50 · 미션 1/5~2/4 31일간 · 전국\n팀은 5명 이상(ABO·Member·등록 소비자)이고 팀장은 ABO라면 누구나 할 수 있어요.\n성공하면 프로틴 아키텍처 크림 미니를 전원 드리고, CORE 제품을 사면 스포츠타월도 추가로 드려요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01315601&noticeType=SHOPPING"}, "sapporo": {"img": "img/sapporo.jpg", "file": "암웨이_GO_SAPPORO_신규ABO프로모션.jpg", "title": "GO! SAPPORO 신규 ABO 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503302&noticeType=PROMOTION", "alt": "GO! SAPPORO 신규 ABO 프로모션 배너: 12/1~12/31과 공식 배너", "info": "[본사 · ABC ONLY] GO! SAPPORO 신규 ABO 프로모션 — 10만 원 이상 구매 시 크림 미니 증정\n12/1(화)~12/31(목) · 전국 ABC\n대상: 2026년 9~12월 신규 가입 ABO · ABC에서 10만 원 이상 구매 시 아티스트리 프로틴 아키텍처 크림 미니(15g) 1개 증정(건당 1회)\n참여 신규 ABO 중 추첨으로 칼맥 디 미니(20정) 2개 추가 증정 · ABC 현장구매·픽업예약·장스오 픽업만 적용\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503302&noticeType=PROMOTION", "close": "12월 신규 가입하셨다면 ABC에서 10만 원 이상 구매하고 크림 미니 받아가세요.\n12/1(화)~12/31(목) · 전국 ABC\n2026년 9~12월 신규 가입 ABO가 대상이고, 10만 원 이상 사면 프로틴 아키텍처 크림 미니(15g) 1개를 드려요.\n추첨으로 칼맥 디 미니 2개도 더 드리고, ABC 현장구매·픽업예약·장스오 픽업만 돼요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503302&noticeType=PROMOTION"}, "immunity": {"img": "img/immunity.jpg", "file": "암웨이_이뮤니티_에키네시아프로모션.jpg", "title": "이뮤니티 에키네시아 면역 케어 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00500301&noticeType=PROMOTION", "alt": "이뮤니티 에키네시아 면역 케어 프로모션 배너: 12/3(목) 09:00~ 소진 시 종료와 공식 배너", "info": "[본사] 이뮤니티 에키네시아 면역 케어 프로모션 — 56포+14포 구매 시 미니 3종 증정\n12/3(목) 09:00~ · 전국\n이뮤니티 에키네시아 56포 + 14포 구매 시 프로바이오틱스 미니(10포) 2개 + 올데이 비타민 C 플러스 미니(10정) 1개 증정 · 168,000원\n조당 구매 제한 10개 · ABC 현장판매 10:00부터 · 소진 시 종료\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00500301&noticeType=PROMOTION", "close": "환절기 면역 챙기기 좋은 이뮤니티 에키네시아 프로모션이 있어요. 56포+14포 사면 미니 3종을 더 드려요.\n12/3(목) 09:00~ · 전국\n프로바이오틱스 미니 2개와 올데이 비타민 C 플러스 미니 1개를 증정하고, 가격은 168,000원이에요.\n조당 10개까지만 살 수 있고, ABC 현장판매는 10시부터예요. 수량은 소진 시 종료예요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00500301&noticeType=PROMOTION"}, "cardEvent": {"img": "img/card.jpg", "file": "암웨이_현대카드_12월이달의이벤트.jpg", "title": "암웨이 현대카드 12월 이달의 이벤트", "url": "https://www.amway.co.kr/notifications/card-benefit?tab_id=cardBenefitAffiliate", "alt": "암웨이 현대카드 12월 이달의 이벤트 배너: 10% 캐시백 · 12/1~31과 공식 배너", "info": "[본사] 암웨이 현대카드 12월 이달의 이벤트 — 10만 원 이상 이용 시 10% 캐시백\n12/1(화)~12/31(목) · 전국\n암웨이에서 10만 원 이상 이용 시 10% 캐시백(최대 10만 원, 일시불 합산, 응모 필요) · GS칼텍스 적립·스마트페이 할부 혜택 동시 진행\n대상: 직전 6개월(2026-06-01~11-30) 모든 현대카드 결제 이력이 없는 회원 · 본인 1회\n원문: https://www.amway.co.kr/notifications/card-benefit?tab_id=cardBenefitAffiliate", "close": "암웨이에서 현대카드로 10만 원 이상 결제하시면 10% 캐시백 최대 10만 원을 받을 수 있어요.\n12/1(화)~12/31(목) · 전국\n최근 6개월 현대카드 결제 이력이 없는 분이 대상이고, 응모를 해야 받을 수 있어요.\n캐시백은 2027년 1월 말경 입금되고, 스마트페이 할부와 GS칼텍스 적립 혜택도 같이 있어요.\n원문: https://www.amway.co.kr/notifications/card-benefit?tab_id=cardBenefitAffiliate"}, "sapporoCounsel": {"img": "img/sapporo-counsel.jpg", "file": "암웨이_GoSapporo_특별상담프로그램.jpg", "title": "Go! Sapporo! 특별 상담 프로그램 안내", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314606&noticeType=BUSINESS", "alt": "Go! Sapporo! 특별 상담 프로그램 안내 배너", "info": "[본사] Go! Sapporo! 특별 상담 프로그램 안내 — 플래티넘 이상 리더 전용\n게시일 미표기 · 전국 (본사 공지사항)\n플래티넘 이상 리더만 열람 가능 — 상세 내용은 원문에서 확인해 주세요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314606&noticeType=BUSINESS", "close": "플래티넘 이상 리더라면 확인해 볼 수 있는 Go! Sapporo! 특별 상담 프로그램 안내가 올라왔어요.\n게시일 미표기 · 전국\n열람 권한이 있는 분만 상세 내용을 볼 수 있어요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314606&noticeType=BUSINESS"}, "kimchi": {"img": "img/kimchi.jpg", "file": "암웨이_종가김치프로모션_정정.jpg", "title": "[정정공지] 종가 김치 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00498301&noticeType=PROMOTION", "alt": "종가 김치 프로모션 정정 공지 배너: ~12/31(목) 23:50과 공식 배너", "info": "[본사 · 정정] 종가 김치 프로모션 — 5종 중 2개 구매 시 종가 묵은지 400g 증정\n11/1(일) 09:00~12/31(목) 23:50 · 온라인·배달 전용\n정정으로 기간이 12/31까지 연장됐어요 · 온라인·앱·A Cliks·전화·ARS 주문(ABC 픽업예약·현장·온라인 팩스 제외)\n김치 총 수량은 짝수만 주문 가능 · 포기김치 4.5kg 42,000원 외 4종\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00498301&noticeType=PROMOTION", "close": "종가 김치 프로모션이 12/31까지 연장됐어요. 5종 중 2개 사면 묵은지 400g을 더 드려요.\n11/1(일)~12/31(목) 23:50 · 온라인·배달 전용\n온라인·앱·전화·ARS로 주문할 수 있고, 김치 수량은 짝수로만 주문해야 해요.\n포기김치 4.5kg은 42,000원이고 다른 김치도 같이 고를 수 있어요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00498301&noticeType=PROMOTION"}, "optimist": {"img": "img/optimist.jpg", "file": "암웨이_옵티미스트_안심촉촉프로모션.jpg", "title": "옵티미스트 안심촉촉 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496303&noticeType=PROMOTION", "alt": "옵티미스트 안심촉촉 프로모션 배너: ~12/31(목) 23:50과 공식 배너", "info": "[본사] 옵티미스트 안심촉촉 프로모션 — 구매 시 워셔블 필터 1개 증정\n11/2(월) 09:00~12/31(목) 23:50 · 전국\n옵티미스트 1개 구매 시 워셔블 필터 1개 증정 · 450,000원\n소진 시 종료 · 다른 프로모션과 중복 적용 가능\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496303&noticeType=PROMOTION", "close": "옵티미스트 사시면 워셔블 필터 1개를 같이 드려요. 12/31까지예요.\n11/2(월) 09:00~12/31(목) 23:50 · 전국\n가격은 450,000원이고 다른 프로모션과 중복 적용도 돼요.\n수량은 소진 시 종료예요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00496303&noticeType=PROMOTION"}, "program369": {"img": "img/program369.jpg", "file": "암웨이_성공공식369프로그램_2027.jpg", "title": "2027 회계연도 신규 ABO 성공공식 369 프로그램", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01269607&noticeType=SHOPPING", "alt": "2027 회계연도 신규 ABO 성공공식 369 프로그램 배너", "info": "[본사] 2027 회계연도 신규 ABO 성공공식 369 프로그램\n2027 회계연도 · 전국\n3: 신규 가입 당월 10만 원 이상 구매 시 다음 2개월 내 재구매용 5,000원 할인 쿠폰\n6: 6개월 이내 장바구니 스마트 오더 첫 구매 시 5,000원 자동 할인 · 9: PF27 최초 브론즈 파운데이션 달성 시 3만 원 바우처 최대 9장\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01269607&noticeType=SHOPPING", "close": "신규 ABO라면 성공공식 369 프로그램 꼭 챙기세요. 구매하면 쿠폰과 바우처를 챙겨드려요.\n2027 회계연도 · 전국\n가입 당월 10만 원 이상 사면 다음 2개월 내 쓸 5,000원 쿠폰을 주고, 6개월 안에 장스오 첫 구매하면 5,000원이 바로 할인돼요.\n브론즈 파운데이션을 처음 달성하면 12개월 안에 3만 원 바우처를 최대 9장까지 받을 수 있어요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01269607&noticeType=SHOPPING"}, "dreamhigh": {"img": "img/dreamhigh.jpg", "file": "암웨이_장스오_드림하이프로모션.jpg", "title": "장바구니 스마트 오더 드림하이 프로모션", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00485303&noticeType=PROMOTION", "alt": "장바구니 스마트 오더 드림하이 프로모션 배너", "info": "[본사] 장바구니 스마트 오더 드림하이 프로모션 — 30만 원 이상 주문마다 10,000 ACM 추가\n2026-09-01(화)~2027-08-31(화) · 전국 온라인\n장스오 30만 원 이상 주문마다 10,000 ACM 추가 지급(월 최대 1회, 익월 1일 지급)\n회차별 기본 ACM: 2~5회차 5,000 · 6~11회차 10,000 · 12~24회차 15,000 · 단건 30만 원 이상 기준(합산 불가)\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00485303&noticeType=PROMOTION", "close": "장스오로 30만 원 이상 주문하시면 10,000 ACM을 매달 추가로 드려요.\n2026-09-01~2027-08-31 · 전국 온라인\n한 번에 30만 원 이상 주문해야 하고, 월 1회까지 다음 달 1일에 들어와요.\n회차가 쌓일수록 기본 ACM도 커져서 12회차부터는 15,000 ACM이에요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00485303&noticeType=PROMOTION"}, "annualfee": {"img": "img/annualfee.jpg", "file": "암웨이_현대카드_12월연회비이벤트.jpg", "title": "암웨이 현대카드 12월 연회비 이벤트", "url": "https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503301&noticeType=PROMOTION", "alt": "암웨이 현대카드 12월 연회비 이벤트 배너: 12/1~12/31과 공식 배너", "info": "[본사] 암웨이 현대카드 12월 연회비 이벤트 — 첫 해 연회비 100% 캐시백\n12/1(화)~12/31(목) · 전국\n응모 후 암웨이 현대카드를 최초 발급하면 첫 해 연회비 30,000원을 100% 캐시백\n대상: 직전 6개월(2026-06-01~11-30) 모든 현대카드 결제 이력이 없는 최초 발급 회원 · 1인 1회\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503301&noticeType=PROMOTION", "close": "12월에 암웨이 현대카드 처음 발급하시면 첫 해 연회비 30,000원을 돌려받아요.\n12/1(화)~12/31(목) · 전국\n최근 6개월 현대카드 결제 이력이 없는 분이 대상이고, 먼저 응모하고 카드를 발급받으면 돼요.\n캐시백은 2027년 1월 말경에 들어와요.\n원문: https://www.amway.co.kr/notifications/promotion/detail?notificationCode=00503301&noticeType=PROMOTION"}, "omega": {"img": "img/stock-omega.jpg", "file": "암웨이_아티스트리_오메가드롭스_재입고1223.jpg", "title": "아티스트리 스킨 뉴트리션 오메가 드롭스 (20ml)", "url": "https://www.amway.co.kr/shop/beauty/skin-care/skin-care-serum-ample/p/128047K", "alt": "아티스트리 스킨 뉴트리션 오메가 드롭스 일시품절 배너: 12/23(수) 구매 가능", "info": "[본사] 아티스트리 스킨 뉴트리션 오메가 드롭스(20ml) — 12/23(수) 재입고\n2026-12-23(수) 구매 가능 · 전국 온라인\n일시품절이었던 제품이 재입고돼요 · 68,000원\n원문: https://www.amway.co.kr/shop/beauty/skin-care/skin-care-serum-ample/p/128047K", "close": "기다리시던 아티스트리 오메가 드롭스가 12/23에 다시 들어와요.\n2026-12-23(수) 구매 가능 · 전국 온라인\n가격은 68,000원이고, 일시품절 중에 재입고 알림을 신청해 두셔도 돼요.\n원문: https://www.amway.co.kr/shop/beauty/skin-care/skin-care-serum-ample/p/128047K"}, "cushion": {"img": "img/stock-cushion.jpg", "file": "암웨이_아티스트리_퓨처글로우쿠션리필21호_재입고1224.jpg", "title": "아티스트리 퓨처 글로우 쿠션 리필 21호 (15g)", "url": "https://www.amway.co.kr/shop/beauty/makeup/base-makeup/cushion-foundations/p/127562K", "alt": "아티스트리 퓨처 글로우 쿠션 리필 21호 일시품절 배너: 12/24(목) 구매 가능", "info": "[본사] 아티스트리 퓨처 글로우 쿠션 리필 21호 — 12/24(목) 재입고\n2026-12-24(목) 구매 가능 · 전국 온라인\n일시품절이었던 리필 21호(15g)가 재입고돼요 · 24,000원 · SPF50+/PA++++\n원문: https://www.amway.co.kr/shop/beauty/makeup/base-makeup/cushion-foundations/p/127562K", "close": "아티스트리 퓨처 글로우 쿠션 리필 21호가 12/24에 다시 들어와요.\n2026-12-24(목) 구매 가능 · 전국 온라인\n가격은 24,000원이고 SPF50+/PA++++ 제품이에요. 재입고 알림 신청도 해 두실 수 있어요.\n원문: https://www.amway.co.kr/shop/beauty/makeup/base-makeup/cushion-foundations/p/127562K"}, "cutlery": {"img": "img/end-cutlery.jpg", "file": "암웨이_쿡웨어메이트_커트러리_단종예정1231.jpg", "title": "쿡웨어 메이트 디너+디저트 커트러리 셀렉션", "url": "https://www.amway.co.kr/shop/one-for-one/seasonal/seasonal-etc/p/341069K", "alt": "쿡웨어 메이트 디너+디저트 커트러리 셀렉션 단종 예정 배너: 12/31(목)", "info": "[본사] 쿡웨어 메이트 디너+디저트 커트러리 셀렉션 — 12/31(목) 단종 예정\n2026-12-31(목) 단종 예정 · 전국 온라인\n154,000원 · 단종 전까지 구매 가능\n원문: https://www.amway.co.kr/shop/one-for-one/seasonal/seasonal-etc/p/341069K", "close": "쿡웨어 메이트 디너+디저트 커트러리 셀렉션이 12/31을 끝으로 단종돼요.\n2026-12-31(목) 단종 예정 · 전국 온라인\n가격은 154,000원이에요. 필요하시면 단종 전에 챙기세요.\n원문: https://www.amway.co.kr/shop/one-for-one/seasonal/seasonal-etc/p/341069K"}, "seminar401": {"img": "img/seminar-401001.jpg", "file": "암웨이_비즈니스세미나_401001_1223_1224.jpg", "title": "한국암웨이 Recognition & Talk (12/23~24)", "url": "https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=401001&noticeType=EVENT_EDUCATION&page=0", "alt": "한국암웨이 Recognition & Talk 12/16~12/24 일정표 배너", "info": "[본사] 한국암웨이 Recognition & Talk — 12/23(수)~24(목) 일정\n12/23(수) 10:00·20:00 분당ABC · 12/24(목) 10:00 청주ABC · 12/24(목) 14:00·14:30 강서ABC\nAmway Talk & Talk · 조회권한 ABO · 12/16~12/21 일정은 종료\n원문: https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=401001&noticeType=EVENT_EDUCATION&page=0", "close": "이번 주 한국암웨이 Recognition & Talk 일정이에요. 분당·청주·강서에서 열려요.\n12/23(수) 10:00·20:00 분당ABC · 12/24(목) 10:00 청주ABC · 12/24(목) 14:00·14:30 강서ABC\nAmway Talk & Talk로 진행되고, ABO면 들을 수 있어요.\n원문: https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=401001&noticeType=EVENT_EDUCATION&page=0"}, "seminar402": {"img": "img/seminar-402001.jpg", "file": "암웨이_비즈니스세미나_402001_1226_1228.jpg", "title": "한국암웨이 Recognition & Talk (12/26~28)", "url": "https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=402001&noticeType=EVENT_EDUCATION&page=0", "alt": "한국암웨이 Recognition & Talk 12/26~12/28 일정표 배너", "info": "[본사] 한국암웨이 Recognition & Talk — 12/26(토)~28(월) 일정\n12/26(토) 10:00 분당ABC · 14:00 대구 북구 검단동 · 16:00 판교 더블트리 · 12/27(일) 15:00 그랜드 머큐어 호텔\n12/28(월) 온라인 Amway Talk & Talk(YouTube @amway-q4k) · 조회권한 ABO\n원문: https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=402001&noticeType=EVENT_EDUCATION&page=0", "close": "주말에 열리는 한국암웨이 Recognition & Talk 일정 알려드려요.\n12/26(토) 10:00 분당ABC · 14:00 대구 북구 검단동 · 16:00 판교 더블트리 · 12/27(일) 15:00 그랜드 머큐어 호텔\n12/28(월)에는 온라인 Amway Talk & Talk로 열리고, ABO면 참석할 수 있어요.\n원문: https://www.amway.co.kr/notifications/eventedu/detail?notificationCode=402001&noticeType=EVENT_EDUCATION&page=0"}, "kakaoMg": {"img": "img/kakao-mg.jpg", "file": "암웨이_카카오채널_마그네슘플러스릴랙스_20260526.jpg", "title": "뉴트리라이트 마그네슘+릴랙스", "url": "https://pf.kakao.com/_gUwyxl/113427842", "alt": "뉴트리라이트 마그네슘+릴랙스 배너: 2026-05-26 게시 · 하루 한 포와 공식 카드뉴스 첫 장", "info": "[본사] 뉴트리라이트 마그네슘+릴랙스 — 3중 설계 포뮬러\n2026-05-26 게시 · 본사 공식 카카오채널\n테아닌·비타민 B6·마그네슘 3중 설계 · 하루 한 포, 자몽캐모마일 맛\n건강기능식품 · 90 g(3 g x 10포 x 3팩) · 가격·판매 기간은 원문에서 확인\n원문: https://pf.kakao.com/_gUwyxl/113427842", "close": "쉬어도 쉬는 것 같지 않을 때 챙겨 보세요. 뉴트리라이트 마그네슘+릴랙스예요.\n2026-05-26 게시 · 본사 공식 카카오채널\n테아닌, 비타민 B6, 마그네슘이 3중 설계로 담겼고 하루 한 포 자몽캐모마일 맛이에요.\n건강기능식품 90 g(3 g x 10포 x 3팩) 구성이고, 가격은 원문에서 확인해 주세요.\n원문: https://pf.kakao.com/_gUwyxl/113427842"}, "kakaoCard": {"img": "img/kakao-card-benefit.jpg", "file": "암웨이_카카오채널_현대카드혜택안내_20260523.jpg", "title": "암웨이 현대카드 혜택 안내", "url": "https://pf.kakao.com/_gUwyxl/113429067", "alt": "암웨이 현대카드 혜택 안내 배너: 2026-05-23 게시와 공식 카드 이미지", "info": "[본사] 암웨이 현대카드 혜택 안내 — 암웨이 이용 2% A포인트 + 1.5% M포인트\n2026-05-23 게시 · 본사 공식 카카오채널\n국내외 가맹점 1% M포인트 적립(전월 실적 50만 원 이상) · M포인트→A포인트 전환(1.5 M = 1 A)\n연회비 국내전용/국내외겸용(Visa) 30,000원 · 암웨이 회원 누구나 신청 가능\n원문: https://pf.kakao.com/_gUwyxl/113429067", "close": "암웨이에서 카드 쓰면 포인트가 두 번 쌓여요. 암웨이 현대카드 혜택 안내예요.\n2026-05-23 게시 · 본사 공식 카카오채널\n암웨이 이용 금액은 2% A포인트 + 1.5% M포인트, 국내외 가맹점은 1% M포인트가 쌓여요.\nM포인트는 1.5 M포인트를 1 A포인트로 바꿀 수 있고, 연회비는 30,000원이에요.\n원문: https://pf.kakao.com/_gUwyxl/113429067"}, "kakaoClenser": {"img": "img/kakao-clenser.jpg", "file": "암웨이_카카오채널_리뉴잉포밍클렌저_20260522.jpg", "title": "리뉴잉 포밍 클렌저", "url": "https://pf.kakao.com/_gUwyxl/113427517", "alt": "리뉴잉 포밍 클렌저 배너: 2026-05-22 게시 · 영상 53초와 공식 영상 썸네일", "info": "[본사] 아티스트리 리뉴잉 포밍 클렌저 — 더블 클렌징 루틴 (영상 53초)\n2026-05-22 게시 · 본사 공식 카카오채널\n1차 미셀라 메이크업 리무버 클렌저 · 2차 리뉴잉 포밍 클렌저\n쫀쫀한 거품이 피부에 밀착되는 세정·영양 클렌징 · 자세한 사용법은 원문 영상 확인\n원문: https://pf.kakao.com/_gUwyxl/113427517", "close": "세안을 두 번 하면 뭐가 다를까요? 모나리자가 선택한 더블 클렌징 루틴이에요.\n2026-05-22 게시 · 본사 공식 카카오채널\n1차는 미셀라 메이크업 리무버 클렌저, 2차는 리뉴잉 포밍 클렌저로 쫀쫀한 거품 세안이에요.\n영상은 53초이고 자세한 사용법은 영상에서 확인하실 수 있어요.\n원문: https://pf.kakao.com/_gUwyxl/113427517"}, "coreLive": {"img": "img/edu-core-live.jpg", "file": "암웨이_스페셜온라인교육_CORE_1223.jpg", "title": "[스페셜 온라인 교육] 운동하며 성장하는 커뮤니티 CORE에 대한 모든 것", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01320602&noticeType=SHOPPING", "alt": "CORE 스페셜 온라인 교육 배너: 12/23(수) 20:00~21:00과 공지 안내", "info": "[본사] [스페셜 온라인 교육] 운동하며 성장하는 커뮤니티 CORE에 대한 모든 것\n12/23(수) 20:00~21:00 · Zoom 온라인 라이브(60분)\n대상: 유자격 브론즈 빌더 이상 ABO · 발표: 한국암웨이 류정국 부장\n아젠다: Why CORE? / CORE 활용 사례 / 운동과 함께하면 좋은 제품 / CORE 프로모션·챌린지\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01320602&noticeType=SHOPPING", "close": "운동하며 성장하는 커뮤니티 CORE 이야기를 온라인 라이브로 들어보세요.\n12/23(수) 오후 8시~9시 · Zoom 온라인 라이브\n유자격 브론즈 빌더 이상 ABO가 대상이고, 한국암웨이 류정국 부장이 발표해요.\nWhy CORE?, CORE 활용 사례, 운동과 함께하면 좋은 제품, CORE 프로모션과 1월 챌린지까지 다뤄요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01320602&noticeType=SHOPPING"}, "spinningJan": {"img": "img/edu-spinning-jan.jpg", "file": "암웨이_25센트라이드_1월_스피닝_예약안내.jpg", "title": "25센트 라이드 1월 ABC 스피닝 강사 교육 · 라이브 클래스 · 스튜디오 예약 안내", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01319602&noticeType=SHOPPING", "alt": "25센트 라이드 1월 스피닝 강사 교육·라이브 클래스·스튜디오 예약 배너: 12/22(화) 예약 오픈", "info": "[본사] 25센트 라이드 1월 ABC 스피닝 강사 교육 · 라이브 클래스 · 스튜디오 예약\n예약: 12/22(화) 09:00~ 마감 시까지 (FC 12/22 · Diamond 이상 12/23 · SP 이상 12/24 · 모든 ABO 12/25, 모두 오전 9시)\n강사 교육: 분당·A STATION 전주 · 입문·초급 · 대상 모든 ABO (조당 2회 제한)\n라이브 클래스: 1/15(금) 몽키 중급 · 1/29(금) 니엘&카라 듀오 (분당)\n스튜디오: 강사 없음 · 모든 ABO 조당 4회 제한 · 분당·전주\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01319602&noticeType=SHOPPING", "close": "25센트 라이드 1월 스피닝 강사 교육과 라이브 클래스, 스튜디오 예약이 12/22부터 열려요.\n예약: 12/22(화) 09:00~ (자격별 12/22~25 오전 9시 오픈)\n분당·A STATION 전주에서 입문·초급 강사 교육이 열리고, 모든 ABO가 조당 2회까지 신청할 수 있어요.\n1/15 몽키 중급, 1/29 니엘&카라 듀오 라이브 클래스도 있어요.\n스튜디오는 강사 없이 조당 4회까지 예약할 수 있어요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01319602&noticeType=SHOPPING"}, "bundangJan": {"img": "img/edu-bundang-jan.jpg", "file": "암웨이_2027년1월_분당브랜드센터_라이브체험.jpg", "title": "2027년 1월 분당 암웨이 브랜드 센터 라이브 체험 안내", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01318602&noticeType=BUSINESS", "alt": "2027년 1월 분당 브랜드 센터 라이브 체험 안내 배너: 1/4(월)~1/29(금) 평일", "info": "[본사] 2027년 1월 분당 암웨이 브랜드 센터 라이브 체험 안내\n일정: 2027-01-04(월)~01-29(금) 평일 · 10:30 / 13:30 / 16:30(Q만)\n대상: 유자격 파운더스 플래티늄 이상 (자격별 월 1~2회)\n예약: 12/19(토)~23(수) 자격별 오전 9시 · 비즈니스 > 체험예약 > 브랜드체험예약\n장소: 분당 브랜드 센터 2층 및 온라인 Zoom · 문의 031-786-1199\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01318602&noticeType=BUSINESS", "close": "2027년 1월 분당 브랜드 센터 라이브 체험 일정이 나왔어요.\n1/4(월)~1/29(금) 평일 · 10:30 / 13:30 / 16:30(Q만)\n유자격 파운더스 플래티늄 이상이 대상이고, 자격별로 월 1~2회 신청할 수 있어요.\n예약은 12/19~23 자격별 오전 9시에 열려요 (FC 12/19, 다이아몬드 12/20, 에메랄드 12/21, 사파이어 12/22, 파운더스 플래티늄 12/23).\n뉴트리라이트·아티스트리 스킨케어·메이크업·퀴진·홈리빙 프로그램이 진행돼요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01318602&noticeType=BUSINESS"}, "academy2027": {"img": "img/edu-academy-2027.jpg", "file": "암웨이_2027온라인비즈니스아카데미_운영안내.jpg", "title": "2027년 온라인 비즈니스 아카데미 운영 안내", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01321602&noticeType=SHOPPING", "alt": "2027년 온라인 비즈니스 아카데미 운영 안내 배너: 2026-12-21 게시", "info": "[본사] 2027년 온라인 비즈니스 아카데미 운영 안내\n2027년 새 프로그램을 준비 중이며, 세부 내용은 확정되는 대로 홈페이지에 안내됩니다.\n2026년 한 해 동안 온라인 비즈니스 아카데미에 함께해 주신 ABO 리더 여러분께 감사드립니다.\n게시: 2026-12-21(월) · 번호 1321602\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01321602&noticeType=SHOPPING", "close": "2027년 온라인 비즈니스 아카데미 소식이 올라왔어요.\n2027년에는 더 알찬 프로그램을 준비 중이고, 자세한 내용은 확정되는 대로 홈페이지에 안내된다고 해요.\n2026년 함께해 주신 분들께 감사 인사도 전하고 있어요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01321602&noticeType=SHOPPING"}, "aliveDec": {"img": "img/edu-alive-dec.jpg", "file": "암웨이_A_Live_12월_편성안내.jpg", "title": "A Live 12월 편성 안내", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314607&noticeType=SHOPPING", "alt": "A Live 12월 편성 안내 배너: 12/22~31 남은 편성", "info": "[본사] A Live 12월 편성 안내 — 12/22~31 남은 일정\n12/22 A Live 픽! 엘로케어 · 12/23 퀸으로 완성하는 연말 홈파티 · 12/24 비타민 케어 솔루션 프로모션\n12/28 지속가능한 혈당관리 습관 만들기 · 12/29 A Live 픽! 올데이 비타민 C · 12/30 겨울철 자외선 차단 · 12/31 새해 결심 사용 설명서\n12/25는 성탄절 · 12월 31일까지 평일 편성\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314607&noticeType=SHOPPING", "close": "12월 A Live에 남은 편성 알려드려요.\n12/22~31 평일마다 새 주제로 올라와요.\n23일은 퀸으로 완성하는 연말 홈파티, 24일은 비타민 케어 솔루션 프로모션, 28일은 혈당관리 습관, 29일은 올데이 비타민 C, 30일은 겨울 자외선 차단, 31일은 새해 결심 사용 설명서예요.\n12/25는 성탄절이라 방송 일정이 없어요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01314607&noticeType=SHOPPING"}, "bundangDec": {"img": "img/edu-bundang-dec.jpg", "file": "암웨이_2026년12월_분당브랜드센터_라이브체험.jpg", "title": "2026년 12월 분당 암웨이 브랜드 센터 라이브 체험 안내", "url": "https://www.amway.co.kr/notifications/notice/detail?notificationCode=01307612&noticeType=BUSINESS", "alt": "2026년 12월 분당 브랜드 센터 라이브 체험 안내 배너: 남은 일정 12/23~31", "info": "[본사] 2026년 12월 분당 브랜드 센터 라이브 체험 안내 — 남은 일정\n12/23(수)·24(목)·28(우)·29(화)·30(수)·31(목) 평일 10:30 / 13:30 · 16:30은 Q만 (24·31일 제외)\n대상: 유자격 파운더스 플래티늄 이상 (자격별 월 1~2회)\n장소: 분당 브랜드 센터 2층 및 온라인 Zoom · 문의 031-786-1199\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01307612&noticeType=BUSINESS", "close": "12월 분당 브랜드 센터 라이브 체험이 12/31까지 진행돼요.\n남은 일정: 12/23·24·28·29·30·31 평일 10:30 / 13:30 (16:30은 Q만, 24·31일 제외)\n유자격 파운더스 플래티늄 이상이 대상이고, 자격별로 월 1~2회 신청할 수 있어요.\n분당 브랜드 센터 2층이나 온라인 Zoom으로 참여하고, 문의는 031-786-1199예요.\n원문: https://www.amway.co.kr/notifications/notice/detail?notificationCode=01307612&noticeType=BUSINESS"}, "ig01": {"img": "img/ig_01.jpg", "file": "인스타_amwaykorea_정기품_20261217.jpg", "title": "팔도 명가명품 정기품 (된장·고추장·간장·쌈장)", "url": "https://www.instagram.com/reel/DhB9iMlKF40/", "alt": "한국암웨이 인스타그램 정기품 릴스 표지: 간장 선물 포장을 여는 모습", "info": "[한국암웨이 공식 인스타] 팔도 명가명품 정기품 — 된장·고추장·간장·쌈장 4종\n2026-12-17 게시 · 인스타그램 @amwaykorea\n3대를 이은 발효비법으로 빚은 전통 장 4종 소개 영상이에요.\n원문: https://www.instagram.com/reel/DhB9iMlKF40/", "close": "집밥 좋아하시면 이 영상 한번 보세요. 팔도 명가명품 정기품 4종이 나왔어요.\n2026-12-17 게시 · 인스타그램 @amwaykorea\n3대를 이은 발효비법으로 빚은 된장·고추장·간장·쌈장 영상이에요.\n원문: https://www.instagram.com/reel/DhB9iMlKF40/"}, "ig02": {"img": "img/ig_02.jpg", "file": "인스타_amwaykorea_오메가드롭스_20261214.jpg", "title": "아티스트리 스킨 뉴트리션 오메가 드롭스", "url": "https://www.instagram.com/p/Dg6K3ULiCtm/", "alt": "한국암웨이 인스타그램 스킨 뉴트리션 오메가 드롭스 슬라이드 표지", "info": "[한국암웨이 공식 인스타] 아티스트리 스킨 뉴트리션 오메가 드롭스\n2026-12-14 게시 · 인스타그램 @amwaykorea\n식물성 오메가 3·6·7·9를 담은 라스트 세럼, 수분을 잠그는 보습 루틴을 소개해요.\n원문: https://www.instagram.com/p/Dg6K3ULiCtm/", "close": "겨울 건조할 때 마지막 단계로 쓰기 좋은 보습 세럼 소개해요.\n2026-12-14 게시 · 인스타그램 @amwaykorea\n아티스트리 스킨 뉴트리션 오메가 드롭스로 수분을 잠그는 보습 루틴이에요.\n원문: https://www.instagram.com/p/Dg6K3ULiCtm/"}, "ig03": {"img": "img/ig_03.jpg", "file": "인스타_amwaykorea_포션커피레시피_20261210.jpg", "title": "까페드다몬 포션커피 홈카페 레시피", "url": "https://www.instagram.com/p/Dgv0Pj9AMYp/", "alt": "한국암웨이 인스타그램 포션커피 레시피 슬라이드 표지", "info": "[한국암웨이 공식 인스타] 까페드다몬 포션커피 홈카페 레시피 — 아메리카노·카페라떼·아포가토\n2026-12-10 게시 · 인스타그램 @amwaykorea\n포션커피로 만드는 홈카페 레시피 3종을 소개해요.\n원문: https://www.instagram.com/p/Dgv0Pj9AMYp/", "close": "집에서 카페 음료 만들어 보실 분께 좋은 레시피예요.\n2026-12-10 게시 · 인스타그램 @amwaykorea\n까페드다몬 포션커피로 아메리카노, 카페라떼, 아포가토 3종을 간단히 만들 수 있어요.\n원문: https://www.instagram.com/p/Dgv0Pj9AMYp/"}, "ig04": {"img": "img/ig_04.jpg", "file": "인스타_amwaykorea_포션커피블랙릴스_20261208.jpg", "title": "까페드다몬 포션커피 블랙 (릴스)", "url": "https://www.instagram.com/reel/Dgq2LDTKwOj/", "alt": "한국암웨이 인스타그램 까페드다몬 포션커피 블랙 릴스 표지", "info": "[한국암웨이 공식 인스타] 까페드다몬 포션커피 블랙 — 듀얼 에스프레소 포션커피\n2026-12-08 게시 · 인스타그램 @amwaykorea\n4가지 원두를 블렌딩한 균형 잡힌 풍미를 담은 간편한 포션커피 영상이에요.\n원문: https://www.instagram.com/reel/Dgq2LDTKwOj/", "close": "커피 간편하게 마시고 싶을 때 보기 좋은 영상이에요.\n2026-12-08 게시 · 인스타그램 @amwaykorea\n까페드다몬 포션커피 블랙은 4가지 원두를 블렌딩한 듀얼 에스프레소라서 간편하게 즐길 수 있어요.\n원문: https://www.instagram.com/reel/Dgq2LDTKwOj/"}, "ig05": {"img": "img/ig_05.jpg", "file": "인스타_amwaykorea_포션커피블랙_20261208.jpg", "title": "까페드다몬 포션커피 블랙 소개", "url": "https://www.instagram.com/p/Dgq1jKgkgD_/", "alt": "한국암웨이 인스타그램 까페드다몬 포션커피 블랙 슬라이드 표지", "info": "[한국암웨이 공식 인스타] 까페드다몬 포션커피 블랙 소개\n2026-12-08 게시 · 인스타그램 @amwaykorea\n커피의 깊이는 그대로, 즐기는 방법은 간편하게 — 포션커피 블랙을 소개해요.\n원문: https://www.instagram.com/p/Dgq1jKgkgD_/", "close": "맛은 진하게, 만드는 건 간편하게 챙기고 싶다면 이 게시물 보세요.\n2026-12-08 게시 · 인스타그램 @amwaykorea\n까페드다몬 포션커피 블랙 소개 이미지예요.\n원문: https://www.instagram.com/p/Dgq1jKgkgD_/"}, "ig06": {"img": "img/ig_06.jpg", "file": "인스타_amwaykorea_gh바디케어_20261208.jpg", "title": "g&h 전문가 추천 바디케어 3종", "url": "https://www.instagram.com/reel/DgqxSajKEKV/", "alt": "한국암웨이 인스타그램 g&h 전문가 추천 바디케어 릴스 표지", "info": "[한국암웨이 공식 인스타] g&h 전문가 추천 바디케어 3종\n2026-12-08 게시 · 인스타그램 @amwaykorea\n프로텍트 바 솝(냄새 케어) · 너리쉬 아토 크림(고보습) · 너리쉬 풋 크림(각질 보습)을 소개해요.\n원문: https://www.instagram.com/reel/DgqxSajKEKV/", "close": "겨울철 바디케어 고민별로 골라 쓰기 좋은 3종이에요.\n2026-12-08 게시 · 인스타그램 @amwaykorea\n냄새 케어엔 프로텍트 바 솝, 고보습엔 너리쉬 아토 크림, 각질엔 너리쉬 풋 크림을 추천해요.\n원문: https://www.instagram.com/reel/DgqxSajKEKV/"}, "ig07": {"img": "img/ig_07.jpg", "file": "인스타_amwaykorea_포션커피커밍순_20261201.jpg", "title": "까페드다몬 포션커피 COMING SOON", "url": "https://www.instagram.com/p/DgYpFo6gflA/", "alt": "한국암웨이 인스타그램 까페드다몬 포션커피 COMING SOON 이미지", "info": "[한국암웨이 공식 인스타] 까페드다몬 포션커피 COMING SOON\n2026-12-01 게시 · 인스타그램 @amwaykorea\n깊고 풍부한 에스프레소의 풍미 — 까페드다몬 새로운 커피 경험을 예고한 이미지예요.\n원문: https://www.instagram.com/p/DgYpFo6gflA/", "close": "까페드다몬에서 새로운 커피를 준비하고 있어요.\n2026-12-01 게시 · 인스타그램 @amwaykorea\n깊고 풍부한 에스프레소 풍미를 예고한 COMING SOON 이미지예요.\n원문: https://www.instagram.com/p/DgYpFo6gflA/"}, "ig08": {"img": "img/ig_08.jpg", "file": "인스타_amwaykorea_이뮤니티에키네시아_20261125.jpg", "title": "뉴트리라이트 이뮤니티 에키네시아", "url": "https://www.instagram.com/reel/DgJ73F5K738/", "alt": "한국암웨이 인스타그램 뉴트리라이트 이뮤니티 에키네시아 릴스 표지", "info": "[한국암웨이 공식 인스타] 뉴트리라이트 이뮤니티 에키네시아\n2026-11-25 게시 · 인스타그램 @amwaykorea\n에키네시아추출물과 8중 토탈 디펜스 포뮬러, 하루 한 포 면역기능 상비템을 소개해요.\n원문: https://www.instagram.com/reel/DgJ73F5K738/", "close": "환절기 면역 챙기실 때 참고하시면 좋은 영상이에요.\n2026-11-25 게시 · 인스타그램 @amwaykorea\n뉴트리라이트 이뮤니티 에키네시아는 하루 한 포로 챙기는 면역기능 제품이에요.\n원문: https://www.instagram.com/reel/DgJ73F5K738/"}, "ig09": {"img": "img/ig_09.jpg", "file": "인스타_amwaykorea_크리스마스D30_20261125.jpg", "title": "크리스마스 D-30 티저", "url": "https://www.instagram.com/p/DgJMUgDCM19/", "alt": "한국암웨이 인스타그램 크리스마스 D-30 티저 이미지", "info": "[한국암웨이 공식 인스타] 크리스마스 D-30 티저\n2026-11-25 게시 · 인스타그램 @amwaykorea\n크리스마스를 위한 특별한 선물이 곧 찾아온다는 티저 이미지예요.\n원문: https://www.instagram.com/p/DgJMUgDCM19/", "close": "크리스마스 선물 준비되셨나요? 한국암웨이가 예고한 특별한 선물 소식이에요.\n2026-11-25 게시 · 인스타그램 @amwaykorea\n크리스마스를 위한 특별한 선물이 곧 찾아온다는 티저 이미지예요.\n원문: https://www.instagram.com/p/DgJMUgDCM19/"}, "ig10": {"img": "img/ig_10.jpg", "file": "인스타_amwaykorea_gh보습케어_20261120.jpg", "title": "g&h 내 바디 피부 타입별 보습 케어", "url": "https://www.instagram.com/p/Df8aF6MiTfM/", "alt": "한국암웨이 인스타그램 g&h 피부 타입별 보습 케어 슬라이드 표지", "info": "[한국암웨이 공식 인스타] g&h 피부 타입별 보습 케어\n2026-11-20 게시 · 인스타그램 @amwaykorea\n건성·극건성·민감 피부 타입별 보습 케어 안내예요.\n원문: https://www.instagram.com/p/Df8aF6MiTfM/", "close": "내 피부 타입에 맞는 보습 케어가 궁금하시면 참고해 보세요.\n2026-11-20 게시 · 인스타그램 @amwaykorea\ng&h가 건성·극건성·민감 피부 타입별로 보습 케어 방법을 정리했어요.\n원문: https://www.instagram.com/p/Df8aF6MiTfM/"}, "ig11": {"img": "img/ig_11.jpg", "file": "인스타_amwaykorea_프로레티놀개봉_20261113.jpg", "title": "아티스트리 랩스 프로 레티놀 개봉 방법", "url": "https://www.instagram.com/reel/DfqeySpKwG6/", "alt": "한국암웨이 인스타그램 랩스 프로 레티놀 릴스 표지", "info": "[한국암웨이 공식 인스타] 아티스트리 랩스 프로 레티놀 개봉 방법\n2026-11-13 게시 · 인스타그램 @amwaykorea\n개봉 전까지 밀봉 상태를 유지하는 랩스 프로 레티놀의 올바른 개봉 방법을 알려드려요.\n원문: https://www.instagram.com/reel/DfqeySpKwG6/", "close": "아티스트리 랩스 프로 레티놀 받으셨다면 개봉 전에 이 영상 먼저 보세요.\n2026-11-13 게시 · 인스타그램 @amwaykorea\n밀봉 상태를 유지하는 제품이라 개봉 방법을 영상으로 알려드려요.\n원문: https://www.instagram.com/reel/DfqeySpKwG6/"}, "ig12": {"img": "img/ig_12.jpg", "file": "인스타_amwaykorea_비긴_고정게시물.jpg", "title": "뉴트리라이트 비긴 — 데일리 장 건강 스타터 (고정)", "url": "https://www.instagram.com/p/DcKYgQBjn-K/", "alt": "한국암웨이 인스타그램 뉴트리라이트 비긴 고정 게시물 슬라이드 표지", "info": "[한국암웨이 공식 인스타 · 고정] 뉴트리라이트 비긴 — 데일리 장 건강 스타터\n2026-08-18 게시 · 인스타그램 @amwaykorea\n유익균이 자랄 장 환경을 위한 뉴트리라이트 데일리 장 건강 스타터를 소개해요.\n원문: https://www.instagram.com/p/DcKYgQBjn-K/", "close": "장 건강 챙기고 싶다면 한번 보세요. 뉴트리라이트 비긴 소개예요.\n2026-08-18 게시 · 인스타그램 @amwaykorea\n유익균이 자랄 장 환경을 위한 데일리 장 건강 스타터예요.\n원문: https://www.instagram.com/p/DcKYgQBjn-K/"}};
+  var TONE_KEY = 'amwayHubTone';
+
+  var listEl = document.getElementById('list');
+  var pastListEl = document.getElementById('pastList');
+  var pastEmptyEl = document.getElementById('pastEmpty');
+  var cards = Array.prototype.slice.call(listEl.querySelectorAll('.card'));
+  var state = {branch: 'all', type: 'all', quick: 'all'};
+  var qBtns = Array.prototype.slice.call(document.querySelectorAll('.qchip'));
+  var bBtns = Array.prototype.slice.call(document.querySelectorAll('.chip[data-branch]'));
+  var tBtns = Array.prototype.slice.call(document.querySelectorAll('.chip[data-type]'));
+  var resultEl = document.getElementById('resultCount');
+  var resetBtn = document.getElementById('resetBtn');
+  var emptyEl = document.getElementById('empty');
+  var pastCount = 0;
+  var DAY = 86400000;
+
+  function parseTs(val, isEnd){
+    if (!val) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(val)) val += (isEnd ? 'T23:59:59+09:00' : 'T00:00:00+09:00');
+    var t = Date.parse(val);
+    return isNaN(t) ? null : t;
+  }
+
+  // 상태 6단계: 예정 / 진행 중 / 마감 임박(종료 10일 이내) / 종료 / 정정 / 확인 필요
+  function computeStatus(card){
+    var now = Date.now();
+    var e = parseTs(card.getAttribute('data-end'), true);
+    if (e !== null && e < now) return ['종료', 'state-gray'];
+    if (card.getAttribute('data-check') === '1') return ['확인 필요', 'state-violet'];
+    if (card.getAttribute('data-fix') === '1') return ['정정', 'state-amber'];
+    var s = parseTs(card.getAttribute('data-start'), false);
+    if (s !== null && now < s) return ['예정', 'state-blue'];
+    if (e !== null && (e - now) <= 10 * DAY) return ['마감 임박', 'state-red'];
+    return ['진행 중', 'state-green'];
+  }
+  function applyStatus(card){
+    var st = computeStatus(card);
+    var b = card.querySelector('.meta .state');
+    if (b) { b.textContent = st[0]; b.className = 'state ' + st[1]; }
+  }
+
+  function refreshCounts(){
+    var active = Array.prototype.slice.call(listEl.querySelectorAll('.card'));
+    var cnt = {all: active.length, urgent: 0, corrected: 0, newproduct: 0, stock: 0};
+    active.forEach(function(c){
+      var tags = (' ' + (c.dataset.quick || '') + ' ').replace(/\s+/g, ' ');
+      if (tags.indexOf(' urgent ') > -1) cnt.urgent++;
+      if (tags.indexOf(' corrected ') > -1) cnt.corrected++;
+      if (tags.indexOf(' newproduct ') > -1) cnt.newproduct++;
+      if (c.dataset.type === '품절·단종' || tags.indexOf(' stock ') > -1) cnt.stock++;
+    });
+    qBtns.forEach(function(b){
+      var k = b.dataset.quick;
+      var el = b.querySelector('.qnum');
+      if (el) el.textContent = String(cnt[k] === undefined ? cnt.all : cnt[k]);
+    });
+    var th = document.getElementById('tabHub');
+    var tp = document.getElementById('tabPast');
+    if (th) th.textContent = '공지 허브 (' + cnt.all + ')';
+    if (tp) tp.textContent = '지난 공지 (' + pastCount + ')';
+    var sa = document.getElementById('subActive');
+    var sp = document.getElementById('subPast');
+    if (sa) sa.textContent = String(cnt.all);
+    if (sp) sp.textContent = String(pastCount);
+    var pct = document.getElementById('pastCountText');
+    if (pct) pct.textContent = String(pastCount);
+    if (pastEmptyEl) pastEmptyEl.hidden = pastCount !== 0;
+  }
+
+  function markRecDone(){
+    Array.prototype.slice.call(document.querySelectorAll('.rec-item')).forEach(function(it){
+      var card = document.querySelector('.card[data-id="' + it.dataset.rec + '"]');
+      var tag = it.querySelector('.rec-tag');
+      if (!card || !tag) return;
+      if (!tag.getAttribute('data-orig')) tag.setAttribute('data-orig', tag.textContent);
+      var done = !!card.closest('#pastList');
+      it.classList.toggle('is-done', done);
+      tag.textContent = done ? '종료 · 지난 공지로 이동' : tag.getAttribute('data-orig');
+    });
+  }
+
+  function splitPast(){
+    var now = Date.now();
+    pastCount = 0;
+    cards.forEach(function(c){
+      applyStatus(c);
+      var e = parseTs(c.getAttribute('data-end'), true);
+      var isPast = (e !== null && e < now);
+      if (isPast){
+        c.classList.add('is-past');
+        pastListEl.appendChild(c);
+        pastCount++;
+      } else {
+        listEl.appendChild(c);
+      }
+    });
+    refreshCounts();
+    markRecDone();
+  }
+
+  function matchesQuick(card, q){
+    if (q === 'all') return true;
+    var tags = (' ' + (card.dataset.quick || '') + ' ').replace(/\s+/g, ' ');
+    if (q === 'stock') return card.dataset.type === '품절·단종' || tags.indexOf(' stock ') > -1;
+    return tags.indexOf(' ' + q + ' ') > -1;
+  }
+  function cardMatch(card, quick){
+    var branchOk = state.branch === 'all' || card.dataset.branch === state.branch;
+    var typeOk = state.type === 'all' || card.dataset.type === state.type;
+    var q = quick === undefined ? state.quick : quick;
+    return branchOk && typeOk && matchesQuick(card, q);
+  }
+
+  function syncButtons(btns, attr, val){
+    btns.forEach(function(b){
+      var on = b.dataset[attr] === val;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render(){
+    var active = Array.prototype.slice.call(listEl.querySelectorAll('.card'));
+    var shown = 0;
+    active.forEach(function(c){
+      var ok = cardMatch(c);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    var filtered = state.branch !== 'all' || state.type !== 'all' || state.quick !== 'all';
+    resultEl.textContent = filtered ? (active.length + '건 중 ' + shown + '건') : ('전체 ' + active.length + '건');
+    qBtns.forEach(function(b){
+      var key = b.dataset.quick;
+      var on = key === state.quick;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    syncButtons(bBtns, 'branch', state.branch);
+    syncButtons(tBtns, 'type', state.type);
+    resetBtn.hidden = !filtered;
+    emptyEl.hidden = shown !== 0;
+  }
+
+  qBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.quick = b.dataset.quick;
+      state.branch = 'all';
+      state.type = 'all';
+      render();
+      document.getElementById('list').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+
+  bBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.branch = b.dataset.branch;
+      render();
+    });
+  });
+
+  tBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.type = b.dataset.type;
+      render();
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    state.branch = 'all';
+    state.type = 'all';
+    state.quick = 'all';
+    render();
+  });
+
+  // toast
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  // 공유 준비 — 2단 미리보기(고객용 이미지 + 2톤 문자)
+  var shareModal = document.getElementById('shareModal');
+  var shareBody = document.getElementById('shareBody');
+  var shareImg = document.getElementById('shareImg');
+  var shareMsg = document.getElementById('shareMsg');
+  var shareCount = document.getElementById('shareCount');
+  var shareOrigLink = document.getElementById('shareOrigLink');
+  var shareBarTitle = document.getElementById('shareBarTitle');
+  var curShare = null, curTone = 'info', shareLastFocus = null;
+  try { var stTone = sessionStorage.getItem(TONE_KEY); if (stTone === 'close' || stTone === 'info') curTone = stTone; } catch (e) {}
+
+  function toneText(id, tone){
+    var s = SHARE[id];
+    if (!s) return '';
+    return tone === 'close' ? s.close : s.info;
+  }
+  function setTone(tone, persist){
+    curTone = (tone === 'close') ? 'close' : 'info';
+    Array.prototype.slice.call(document.querySelectorAll('.tone-btn')).forEach(function(b){
+      var on = b.dataset.tone === curTone;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (curShare){
+      var text = toneText(curShare, curTone);
+      shareMsg.textContent = text;
+      shareCount.textContent = text.split('\n').length + '줄 · 원문 링크 포함';
+    }
+    if (persist !== false){ try { sessionStorage.setItem(TONE_KEY, curTone); } catch (e) {} }
+  }
+  function openShare(id, btn){
+    if (!SHARE[id]) return;
+    curShare = id; shareLastFocus = btn || null;
+    var s = SHARE[id];
+    shareImg.src = s.img;
+    shareImg.alt = s.alt || s.title;
+    if (shareImg.complete && shareImg.naturalWidth) { cacheImgData(shareImg); cacheImgBlob(shareImg, s.file); }
+    shareBarTitle.textContent = '공유 준비 · ' + s.title;
+    shareOrigLink.href = s.url;
+    setTone(curTone, false);
+    shareModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    shareBody.scrollTop = 0;
+    try { document.getElementById('shareClose').focus(); } catch (e) {}
+  }
+  function closeShare(){
+    shareModal.hidden = true;
+    document.body.style.overflow = '';
+    if (shareLastFocus && shareLastFocus.focus) shareLastFocus.focus();
+  }
+  document.getElementById('shareClose').addEventListener('click', closeShare);
+  Array.prototype.slice.call(document.querySelectorAll('.tone-btn')).forEach(function(b){
+    b.addEventListener('click', function(){ setTone(b.dataset.tone, true); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-share]')).forEach(function(btn){
+    btn.addEventListener('click', function(){ openShare(btn.dataset.share, btn); });
+  });
+
+  // 문자 복사 — 앱 화면에서 동작하지 않는 클립보드 API 대신 동기 execCommand로 시도,
+  // 실패하면 미리보기 문구를 선택해 두고 길게 눌러 복사하도록 안내
+  function copyCurrent(){
+    var text = toneText(curShare, curTone);
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '2px'; ta.style.height = '2px'; ta.style.padding = '0'; ta.style.border = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { ok = false; }
+    if (!ok){
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(shareMsg);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      } catch (e) {}
+    }
+    return ok;
+  }
+  document.getElementById('shareCopy').addEventListener('click', function(){
+    if (!curShare) return;
+    var ok = copyCurrent();
+    if (ok) showToast('문자 복사 완료 · ' + (curTone === 'close' ? '친한 고객용' : '정보 안내용') + ' 문구');
+    else showToast('미리보기 문구를 선택해 두었습니다. 길게 눌러 복사해 주세요.');
+  });
+
+  // 이미지 저장(v1.8 하이브리드 동기 저장) — 피클 앱 WebView + iOS Safari + Android Chrome 공통
+  // 1) 이미지가 로드될 때 canvas로 미리 3가지를 캐시한다:
+  //    FILE_CACHE = new File([blob], 이름, {type:'image/jpeg'}) · BLOB_CACHE = URL.createObjectURL(blob) · DATA_CACHE = data:image/jpeg
+  // 2) 저장 버튼 탭 핸들러에서 비동기 fetch 없이 즉시 동기적으로:
+  //    ① navigator.share + navigator.canShare({files})가 가능하면 navigator.share({files:[File], title}) 호출
+  //       (iOS Safari: 네이티브 공유 시트 → '이미지 저장'으로 사진 앱 저장. AbortError 취소는 조용히 무시)
+  //    ② 아니면 blob: URL(없으면 data: URL)로 <a download>를 만들어 동기 클릭 (피클 앱 공식 인터셉터 규격)
+  // 3) 크게 보기 모달의 #imgDownload <a>는 blob:/data: href + download로 항상 직접 탭 가능하게 유지.
+  var DATA_CACHE = {}, BLOB_CACHE = {}, FILE_CACHE = {};
+  function imgKey(imgEl){ return imgEl.getAttribute('src') || imgEl.currentSrc || imgEl.src; }
+  function toJpegDataURL(imgEl){
+    try {
+      var w = imgEl.naturalWidth, h = imgEl.naturalHeight;
+      if (!w || !h) return '';
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h);
+      cx.drawImage(imgEl, 0, 0, w, h);
+      return cv.toDataURL('image/jpeg', 0.92);
+    } catch (e) { return ''; }
+  }
+  function cacheImgData(imgEl){
+    var k = imgKey(imgEl);
+    if (DATA_CACHE[k]) return DATA_CACHE[k];
+    var d = toJpegDataURL(imgEl);
+    if (d) DATA_CACHE[k] = d;
+    return d || '';
+  }
+  function cacheImgBlob(imgEl, file){
+    try {
+      var k = imgKey(imgEl);
+      var w = imgEl.naturalWidth, h = imgEl.naturalHeight;
+      if (!w || !h) return;
+      if (BLOB_CACHE[k] && FILE_CACHE[k]) return;
+      if (!DATA_CACHE[k]) { var d0 = toJpegDataURL(imgEl); if (d0) DATA_CACHE[k] = d0; }
+      var name = file || 'amway-notice.jpg';
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h);
+      cx.drawImage(imgEl, 0, 0, w, h);
+      cv.toBlob(function(blob){
+        if (!blob) return;
+        try { FILE_CACHE[k] = new File([blob], name, { type: 'image/jpeg' }); } catch (e) {}
+        try { if (!BLOB_CACHE[k]) BLOB_CACHE[k] = URL.createObjectURL(blob); } catch (e) {}
+        try {
+          if (!modal.hidden && imgBig && imgKey(imgBig) === k && BLOB_CACHE[k]) imgDownload.href = BLOB_CACHE[k];
+        } catch (e) {}
+      }, 'image/jpeg', 0.92);
+    } catch (e) {}
+  }
+  function imgDataFor(imgEl){
+    var k = imgKey(imgEl);
+    if (DATA_CACHE[k]) return DATA_CACHE[k];
+    if (imgEl.complete && imgEl.naturalWidth) return cacheImgData(imgEl);
+    return '';
+  }
+  function imgUrlFor(imgEl){
+    var k = imgKey(imgEl);
+    return BLOB_CACHE[k] || imgDataFor(imgEl) || '';
+  }
+  function fallbackDownload(imgEl, name){
+    try {
+      var url = imgUrlFor(imgEl);
+      var a = document.createElement('a');
+      a.setAttribute('download', name);
+      a.download = name;
+      if (url && (url.indexOf('blob:') === 0 || url.indexOf('data:') === 0)) a.href = url;
+      else a.href = imgEl.currentSrc || imgEl.src;
+      a.rel = 'noopener';
+      a.style.position = 'fixed'; a.style.left = '-9999px'; a.style.top = '0';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ a.remove(); }, 1500);
+      showToast(SAVE_TOAST);
+    } catch (e) {
+      showToast('이미지를 저장하지 못했습니다. 다시 눌러 주세요.');
+    }
+  }
+  // v1.9: 저장 성공을 확인한 것이 아니므로 성공처럼 보이는 문구를 쓰지 않는다(닷 권고)
+  var SAVE_TOAST = '저장 요청을 실행했습니다. 창이 열리지 않으면 이미지를 길게 눌러 저장해 주세요.';
+  function saveImgNow(imgEl, file, title){
+    var name = file || 'amway-notice.jpg';
+    var k = imgKey(imgEl);
+    // 1순위: Web Share API(파일) — 탭 핸들러 안에서 동기 호출(사용자 제스처 유지)
+    try {
+      var f = FILE_CACHE[k];
+      if (f && navigator.share && navigator.canShare) {
+        var can = false;
+        try { can = navigator.canShare({ files: [f] }); } catch (e) { can = false; }
+        if (can) {
+          var ret = null;
+          try { ret = navigator.share({ files: [f], title: title || '' }); }
+          catch (e) { ret = null; }
+          if (ret && typeof ret.then === 'function') {
+            ret.then(function(){ showToast(SAVE_TOAST); },
+                     function(err){
+                       if (err && err.name === 'AbortError') return; // 사용자가 취소 — 조용히 무시
+                       fallbackDownload(imgEl, name);             // 그 외 에러 → 2순위로 폴백
+                     });
+            return;
+          }
+          if (ret !== null) { showToast(SAVE_TOAST); return; }
+        }
+      }
+    } catch (e) {}
+    // 2순위: blob:/data: URL + <a download> 동기 클릭
+    fallbackDownload(imgEl, name);
+  }
+  shareImg.addEventListener('load', function(){
+    cacheImgData(shareImg);
+    cacheImgBlob(shareImg, curShare ? SHARE[curShare].file : 'amway-notice.jpg');
+  });
+  document.getElementById('shareSave').addEventListener('click', function(){
+    if (!curShare) return;
+    var s = SHARE[curShare];
+    saveImgNow(shareImg, s.file, s.title);
+  });
+
+  // image modal (poster zoom)
+  var modal = document.getElementById('imgModal');
+  var imgBig = document.getElementById('imgBig');
+  var imgModalTitle = document.getElementById('imgModalTitle');
+  var imgDownload = document.getElementById('imgDownload');
+  var imgSave = document.getElementById('imgSave');
+  var modalBody = document.getElementById('modalBody');
+  var currentFile = 'amway-notice.jpg';
+  var currentTitle = '';
+  var modalLastFocus = null;
+
+  function openImage(src, title, file, alt, btn){
+    modalLastFocus = btn || null;
+    currentFile = file || 'amway-notice.jpg';
+    currentTitle = title || '';
+    imgBig.src = src;
+    imgBig.alt = alt || title || '';
+    imgModalTitle.textContent = title || '';
+    imgDownload.href = BLOB_CACHE[src] || DATA_CACHE[src] || src;
+    imgDownload.setAttribute('download', currentFile);
+    if (imgBig.complete && imgBig.naturalWidth) { cacheImgData(imgBig); cacheImgBlob(imgBig, currentFile); }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalBody.scrollTop = 0;
+    try { document.getElementById('imgClose').focus(); } catch (e) {}
+  }
+  function closeImage(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (modalLastFocus && modalLastFocus.focus) modalLastFocus.focus();
+  }
+  document.getElementById('imgClose').addEventListener('click', closeImage);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !shareModal.hidden) closeShare();
+    else if (e.key === 'Escape' && !modal.hidden) closeImage();
+  });
+  imgBig.addEventListener('load', function(){
+    cacheImgData(imgBig);
+    cacheImgBlob(imgBig, currentFile);
+    var u = imgUrlFor(imgBig);
+    if (u) imgDownload.href = u;
+    imgDownload.setAttribute('download', currentFile);
+  });
+  imgDownload.addEventListener('click', function(){
+    var u = imgUrlFor(imgBig);
+    if (u) imgDownload.href = u;
+    imgDownload.setAttribute('download', currentFile);
+  });
+  imgSave.addEventListener('click', function(){
+    saveImgNow(imgBig, currentFile, currentTitle);
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.poster')).forEach(function(p){
+    p.addEventListener('click', function(){
+      var cardEl = p.closest('.card');
+      var id = cardEl ? cardEl.dataset.id : null;
+      var s = id ? SHARE[id] : null;
+      var img = p.querySelector('img');
+      if (!s || !img) return;
+      openImage(s.img, s.title, s.file, s.alt || s.title, p);
+    });
+  });
+
+  // main tabs: 공지 허브 / 지난 공지 / 인스타 (@amwaykorea)
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab[data-tab]'));
+  var panels = {hub: document.getElementById('panelHub'), past: document.getElementById('panelPast'), insta: document.getElementById('panelInsta')};
+  function showTab(name){
+    if (!panels[name]) name = 'hub';
+    tabBtns.forEach(function(b){
+      var on = b.dataset.tab === name;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== name); });
+    try { sessionStorage.setItem('amwayHubTab', name); } catch (e) {}
+  }
+  tabBtns.forEach(function(b, i){
+    b.addEventListener('click', function(){ showTab(b.dataset.tab); window.scrollTo(0, 0); });
+    b.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      next.focus(); next.click();
+    });
+  });
+  var savedTab = null;
+  try { savedTab = sessionStorage.getItem('amwayHubTab'); } catch (e) {}
+  showTab(savedTab === 'insta' ? 'insta' : (savedTab === 'past' ? 'past' : 'hub'));
+
+  // 오늘의 추천 5건 → 카드로 스크롤·하이라이트
+  function goCard(id){
+    state.branch = 'all'; state.type = 'all'; state.quick = 'all'; render();
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    if (!card) return;
+    var inPast = !!card.closest('#pastList');
+    showTab(inPast ? 'past' : 'hub');
+    card.hidden = false;
+    card.scrollIntoView({behavior: 'smooth', block: 'center'});
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
+    setTimeout(function(){ card.classList.remove('flash'); }, 2800);
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.rec-go')).forEach(function(b){
+    b.addEventListener('click', function(){ goCard(b.dataset.rec); });
+  });
+
+  splitPast();
+  render();
+})();
+</script>
+</body>
+</html>
